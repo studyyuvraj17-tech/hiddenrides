@@ -102,5 +102,4 @@ function renderRoute(){drawTabs();drawStats();drawRouteDetail();if(!mapInstance)
 $("fitMap").addEventListener("click",()=>drawMap(true));$("fullMap").addEventListener("click",async()=>{const el=$("interactiveMap");try{if(!document.fullscreenElement)await el.requestFullscreen();else await document.exitFullscreen();setTimeout(()=>mapInstance&&mapInstance.invalidateSize(),150)}catch(e){mapInstance&&mapInstance.invalidateSize()}});
 renderRoute();window.addEventListener("resize",()=>mapInstance&&mapInstance.invalidateSize());
 </script>
-<script src="/footer.js" defer></script>
 </body></html>
