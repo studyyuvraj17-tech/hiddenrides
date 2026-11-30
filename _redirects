@@ -1,7 +1,6 @@
 # Canonicalize legacy .html URLs to the clean URLs used by the sitemap and canonical tags.
-# Use explicit permanent redirects to avoid ambiguous platform-level redirect behavior.
+# Netlify pretty URLs serve the matching .html file at its extensionless URL.
 /explore-trips.html /explore-trips 301
-/explore-trips /explore-trips.html 200
 /chandigarh.html /chandigarh 301
 /ahmedabad.html /ahmedabad 301
 /jaipur.html /jaipur 301
@@ -24,7 +23,6 @@
 /leh-ladakh-bike-trip.html /leh-ladakh-bike-trip 301
 
 /spiti-valley-bike-trip.html /spiti-valley-bike-trip 301
-/great-victorian-bike-ride.html /great-victorian-bike-ride 301
 
 /tawang-bike-trip.html /tawang-bike-trip 301
 
