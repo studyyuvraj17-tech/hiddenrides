@@ -338,7 +338,8 @@ header nav a[href="discover"]:focus-visible{
 #explore-trips .trip-grid{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #explore-trips .trip-grid.is-dragging{cursor:grabbing}
 #explore-trips .trip-card{-webkit-user-drag:none}
-#explore-trips .trip-track{display:flex;flex:0 0 auto;flex-wrap:nowrap;width:max-content;min-width:max-content;transform:translate3d(0,0,0);will-change:transform}
+#explore-trips .trip-track{display:flex;flex:0 0 auto;flex-wrap:nowrap;width:max-content;min-width:max-content;will-change:transform;animation:exploreTripsMarquee 90s linear infinite}
+@keyframes exploreTripsMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 #explore-trips .trip-group{display:flex;flex:0 0 auto;flex-wrap:nowrap;width:max-content;min-width:max-content;gap:18px;padding-right:18px}
 #explore-trips .trip-card{flex:0 0 clamp(280px,30vw,380px);display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#f7f7f5;color:#111315;text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 #explore-trips .trip-card:hover{transform:translateY(-4px);border-color:#c8d0c7;box-shadow:0 14px 32px rgba(17,19,21,.08)}
@@ -539,49 +540,44 @@ searchForm.addEventListener('submit',event=>{
   const first=track?.querySelector('.trip-group');
   if(!viewport||!track||!first||track.dataset.marqueeReady)return;
   track.dataset.marqueeReady='1';
-  let distance=0,offset=0,last=0,frame=0;
-  let pointerId=null,startX=0,startOffset=0,dragged=false,suppressClickUntil=0;
+  const duration=90;
+  let distance=0,offset=0,pointerId=null,startX=0,startOffset=0,dragged=false,suppressClickUntil=0;
   const wrap=value=>distance>0?((value%distance)+distance)%distance:0;
-  const render=()=>{track.style.transform='translate3d('+(-offset)+'px,0,0)';};
-  const measure=()=>{
-   const width=first.getBoundingClientRect().width;
-   if(Number.isFinite(width)&&width>0){distance=width;offset=wrap(offset);render();}
+  const readOffset=()=>{
+   const transform=getComputedStyle(track).transform;
+   if(!transform||transform==='none')return 0;
+   try{return -new DOMMatrixReadOnly(transform).m41;}catch(_){return 0;}
   };
-  const tick=now=>{
-   if(!last)last=now;
-   const delta=Math.min((now-last)/1000,.05);last=now;
-   if(pointerId===null&&distance>0){offset=wrap(offset+18*delta);render();}
-   frame=requestAnimationFrame(tick);
+  const measure=()=>{const w=first.getBoundingClientRect().width;if(w>0&&Number.isFinite(w))distance=w;};
+  const resume=()=>{
+   offset=wrap(offset);
+   track.style.animationDelay=(-(offset/Math.max(distance,1))*duration)+'s';
+   track.style.transform='';
+   track.style.animation='';
   };
   viewport.addEventListener('pointerdown',e=>{
    if(e.button!==0||pointerId!==null)return;
-   pointerId=e.pointerId;startX=e.clientX;startOffset=offset;dragged=false;
+   measure();offset=wrap(readOffset());pointerId=e.pointerId;startX=e.clientX;startOffset=offset;dragged=false;
+   track.style.animation='none';track.style.transform='translate3d('+(-offset)+'px,0,0)';
    viewport.classList.add('is-dragging');
    try{viewport.setPointerCapture(e.pointerId);}catch(_){}
   });
   viewport.addEventListener('pointermove',e=>{
    if(e.pointerId!==pointerId)return;
-   const delta=e.clientX-startX;
-   if(Math.abs(delta)>5)dragged=true;
-   if(dragged&&distance>0){offset=wrap(startOffset-delta);render();e.preventDefault();}
+   const dx=e.clientX-startX;if(Math.abs(dx)>5)dragged=true;
+   if(dragged&&distance>0){offset=wrap(startOffset-dx);track.style.transform='translate3d('+(-offset)+'px,0,0)';e.preventDefault();}
   });
   const endDrag=e=>{
    if(e.pointerId!==pointerId)return;
    if(dragged)suppressClickUntil=Date.now()+450;
-   pointerId=null;viewport.classList.remove('is-dragging');
+   pointerId=null;viewport.classList.remove('is-dragging');resume();
   };
   viewport.addEventListener('pointerup',endDrag);
   viewport.addEventListener('pointercancel',endDrag);
   viewport.addEventListener('lostpointercapture',endDrag);
-  viewport.addEventListener('click',e=>{
-   if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();suppressClickUntil=0;}
-  },true);
-  window.addEventListener('resize',measure);
-  if(typeof ResizeObserver!=='undefined')new ResizeObserver(measure).observe(first);
+  viewport.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();suppressClickUntil=0;}},true);
+  window.addEventListener('resize',()=>{const old=distance;measure();if(pointerId===null&&old>0&&distance>0){offset=wrap(offset*distance/old);track.style.animationDelay=(-(offset/distance)*duration)+'s';}});
   measure();
-  if(!distance){requestAnimationFrame(()=>{measure();});}
-  last=0;
-  frame=requestAnimationFrame(tick);
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
