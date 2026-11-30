@@ -333,6 +333,10 @@ header nav a[href="discover"]:focus-visible{
 
 <style id="explore-trips-section">
 #explore-trips{padding:54px 0 62px}
+#explore-trips .explore-all-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:12px;font-weight:800;white-space:nowrap;transition:border-color .2s,background .2s}
+#explore-trips .explore-all-link:hover{border-color:var(--lime);background:rgba(223,255,50,.07)}
+#explore-trips .explore-all-link span{color:var(--lime);font-size:17px}
+@media(max-width:620px){#explore-trips .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}#explore-trips .explore-all-link{padding:9px 11px;font-size:11px}}
 #explore-trips{display:block!important;visibility:visible!important;opacity:1!important}
 #explore-trips .trip-grid{display:block;width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scroll-snap-type:x proximity}
 #explore-trips .trip-grid{touch-action:pan-x pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -379,7 +383,7 @@ header nav a[href="discover"]:focus-visible{
 
 
 <section id="explore-trips" aria-labelledby="explore-trips-title">
-  <div class="section-head"><h2 id="explore-trips-title">Explore trips</h2><p>Handpicked routes for your next escape.</p></div>
+  <div class="section-head"><div><h2 id="explore-trips-title">Explore trips</h2><p>Handpicked routes for your next escape.</p></div><a class="explore-all-link" href="/explore-trips">View all trips <span aria-hidden="true">→</span></a></div>
   <div class="trip-grid" aria-label="Explore trips carousel">
     <div class="trip-track">
       <div class="trip-group">
