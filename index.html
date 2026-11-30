@@ -333,8 +333,9 @@ header nav a[href="discover"]:focus-visible{
 
 <style id="explore-trips-section">
 #explore-trips{padding:54px 0 62px}
+#explore-trips{display:block!important;visibility:visible!important;opacity:1!important}
 #explore-trips .trip-grid{display:block;width:100%;overflow:hidden;padding:2px 0 16px}
-#explore-trips .trip-track{display:flex;flex:0 0 auto;flex-wrap:nowrap;width:max-content;min-width:max-content;animation:exploreTripsMarquee 90s linear infinite;will-change:transform;transform:translate3d(0,0,0)}
+#explore-trips .trip-track{display:flex;flex:0 0 auto;flex-wrap:nowrap;width:max-content;min-width:max-content;transform:translate3d(0,0,0);will-change:transform}
 #explore-trips .trip-group{display:flex;flex:0 0 auto;flex-wrap:nowrap;width:max-content;min-width:max-content;gap:18px;padding-right:18px}
 #explore-trips .trip-card{flex:0 0 clamp(280px,30vw,380px);display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#f7f7f5;color:#111315;text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 #explore-trips .trip-card:hover{transform:translateY(-4px);border-color:#c8d0c7;box-shadow:0 14px 32px rgba(17,19,21,.08)}
@@ -346,11 +347,9 @@ header nav a[href="discover"]:focus-visible{
 #explore-trips .trip-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#111315;font-size:13px;font-weight:800}
 #explore-trips .trip-link span{color:#9bc400;font-size:20px;transition:transform .2s}
 #explore-trips .trip-card:hover .trip-link span{transform:translateX(4px)}
-#explore-trips .trip-grid:hover .trip-track,#explore-trips .trip-grid:focus-within .trip-track{animation-play-state:paused}
-@keyframes exploreTripsMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(max-width:850px){#explore-trips .trip-card{flex-basis:clamp(260px,42vw,340px)}}
 @media(max-width:620px){#explore-trips{padding:42px 0}#explore-trips .trip-group{gap:13px;padding-right:13px}#explore-trips .trip-card{flex-basis:86vw}#explore-trips .trip-photo{aspect-ratio:16/9}#explore-trips .trip-copy{padding:16px}}
-@media(prefers-reduced-motion:reduce){#explore-trips .trip-track{animation:none;transform:none}}
+@media(prefers-reduced-motion:reduce){#explore-trips .trip-track{transform:none!important}}
 </style>
 
 </head>
@@ -529,5 +528,37 @@ searchForm.addEventListener('submit',event=>{
 </script>
 
 <script src="/footer.js" defer></script>
+
+<script>
+(()=>{
+ const init=()=>{
+  const viewport=document.querySelector('#explore-trips .trip-grid');
+  const track=viewport?.querySelector('.trip-track');
+  const first=track?.querySelector('.trip-group');
+  if(!viewport||!track||!first||track.dataset.marqueeReady)return;
+  track.dataset.marqueeReady='1';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let distance=0,offset=0,last=0,frame=0,paused=false;
+  const measure=()=>{distance=first.getBoundingClientRect().width; if(!Number.isFinite(distance)||distance<=0)distance=0;};
+  const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
+  const tick=now=>{
+   if(!last)last=now;
+   const delta=Math.min((now-last)/1000,.05);last=now;
+   if(!paused&&distance>0){offset=(offset+14*delta)%distance;track.style.transform='translate3d('+(-offset)+'px,0,0)';}
+   frame=requestAnimationFrame(tick);
+  };
+  const start=()=>{stop();last=0;if(reduced.matches){track.style.transform='none';return;}measure();if(distance>0)frame=requestAnimationFrame(tick);};
+  viewport.addEventListener('mouseenter',()=>paused=true);
+  viewport.addEventListener('mouseleave',()=>paused=false);
+  viewport.addEventListener('focusin',()=>paused=true);
+  viewport.addEventListener('focusout',e=>{if(!viewport.contains(e.relatedTarget))paused=false;});
+  window.addEventListener('resize',()=>{const old=distance;measure();if(old>0&&distance>0)offset=offset%distance;else offset=0;});
+  if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{measure();if(distance>0)offset=offset%distance;}).observe(first);}
+  if(typeof reduced.addEventListener==='function')reduced.addEventListener('change',start);
+  start();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
