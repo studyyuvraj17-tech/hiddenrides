@@ -15,6 +15,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/favicon-32x32.png">
+<link rel="stylesheet" href="/footer.css">
+<meta name="theme-color" content="#0a0c0e">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PKB64MHPTG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-PKB64MHPTG");</script>
 <style>
 :root{--bg:#080a0c;--panel:#111518;--text:#f4f6f7;--muted:#98a1aa;--line:#252c32;--lime:#dfff32;--max:1180px}
 *{box-sizing:border-box}
@@ -22,13 +25,13 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(var(--max),92%);margin:auto}
-.site-header{height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
+.site-header{height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .logo{font-size:23px;font-weight:950;letter-spacing:-1.5px}
 .logo b{color:var(--lime)}
 .brand-bike{width:1.05em;height:1.05em;object-fit:contain;vertical-align:-.12em;margin-right:5px}
-.header-links{display:flex;align-items:center;gap:22px;color:#c1c7cc;font-size:13px}
+.header-links{display:none}
 .header-links a:hover{color:var(--lime)}
-.header-cta{background:var(--lime);color:#080a0b;padding:11px 16px;border-radius:999px;font-weight:850}
+.header-cta{display:none}
 main{padding:66px 0 86px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(223,255,50,.55)}
@@ -36,32 +39,54 @@ h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-4px;margin:18p
 h1 span{color:#aeb7be}
 .intro{max-width:650px;color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 38px}
 .trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.trip-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#111518;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.trip-card:hover{transform:translateY(-4px);border-color:#657333;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.trip-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#f7f7f5;color:#111315;text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.trip-card:hover{transform:translateY(-4px);border-color:#c8d0c7;box-shadow:0 14px 32px rgba(17,19,21,.08)}
 .trip-photo{width:100%;aspect-ratio:16/8.5;object-fit:cover;display:block;background:#20272b}
-.trip-copy{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-.trip-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(223,255,50,.1);color:var(--lime);font-size:10px;font-weight:850;letter-spacing:.25px}
-.trip-copy h2{font-size:22px;letter-spacing:-.6px;margin:14px 0 8px}
-.trip-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
-.trip-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;color:#f4f6f7;font-size:13px;font-weight:850}
-.trip-link span{color:var(--lime);font-size:20px;transition:transform .2s}
+.trip-copy{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.trip-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#eff6c9;color:#303a0a;font-size:11px;font-weight:800;letter-spacing:.25px}
+.trip-copy h2{font-size:19px;letter-spacing:-.35px;margin:12px 0 7px}
+.trip-copy p{margin:0;color:#626b72;font-size:13px;line-height:1.55}
+.trip-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:16px;color:#111315;font-size:13px;font-weight:800}
+.trip-link span{color:#9bc400;font-size:20px;transition:transform .2s}
 .trip-card:hover .trip-link span{transform:translateX(4px)}
-.bottom-note{margin-top:34px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#0e1215;color:var(--muted);font-size:13px;line-height:1.6}
+.bottom-note{margin-top:34px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#111518;color:var(--muted);font-size:13px;line-height:1.6}
 .bottom-note a{color:var(--lime);font-weight:800}
 footer{border-top:1px solid var(--line);padding:25px 0 38px;color:#79838b;font-size:12px;display:flex;justify-content:space-between;gap:20px}
-@media(max-width:680px){.site-header{height:68px}.logo{font-size:19px}.header-links{gap:12px;font-size:11px}.header-links .hide-mobile{display:none}.header-cta{padding:9px 12px}main{padding:48px 0 65px}h1{letter-spacing:-2.7px}.trip-grid{grid-template-columns:1fr;gap:14px}.trip-copy{padding:17px 18px 19px}.trip-copy h2{font-size:20px}footer{display:block}footer span{display:block;margin-top:7px}}
+@media(max-width:680px){main{padding:48px 0 65px}h1{letter-spacing:-2.7px}.trip-grid{grid-template-columns:1fr;gap:14px}.trip-copy{padding:17px 18px 19px}.trip-copy h2{font-size:19px}}
+
+.brand-bike{width:1.05em;height:1.05em;object-fit:contain;vertical-align:-.12em;margin-right:5px;display:inline-block;flex-shrink:0}
+/* Compact dropdown navigation: keep Find a ride as a separate primary action */
+.site-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important}
+.site-header .header-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
+.site-header .nav-dropdown{position:relative}
+.site-header .nav-dropdown-toggle,.site-header .find-ride-button{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 22px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.09);color:#fff!important;text-decoration:none;font:inherit;font-size:14px;font-weight:750;white-space:nowrap;cursor:pointer;backdrop-filter:blur(8px)}
+.site-header .find-ride-button{background:rgba(255,255,255,.12);min-width:150px}
+.site-header .nav-dropdown-toggle:hover,.site-header .find-ride-button:hover{background:rgba(255,255,255,.2)}
+.site-header .menu-chevron{font-size:17px;line-height:1;transition:transform .18s ease}
+.site-header .nav-dropdown.is-open .menu-chevron{transform:rotate(180deg)}
+.site-header .nav-dropdown-panel{display:none;position:absolute;top:calc(100% + 12px);right:0;min-width:230px;padding:9px;background:rgba(16,21,24,.97);border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 18px 45px rgba(0,0,0,.32);z-index:100;flex-direction:column;gap:2px}
+.site-header .nav-dropdown.is-open .nav-dropdown-panel{display:flex}
+.site-header .nav-dropdown-panel a{display:block;padding:11px 13px;border-radius:8px;color:#fff!important;text-decoration:none;font-size:14px;white-space:nowrap}
+.site-header .nav-dropdown-panel a:hover,.site-header .nav-dropdown-panel a:focus-visible{background:rgba(255,255,255,.12);color:#dfff32!important}
+@media(max-width:720px){
+ .site-header{height:68px!important;padding:0 16px!important}
+ .site-header .logo{font-size:19px!important;flex:0 0 auto}
+ .site-header .header-actions{gap:8px}
+ .site-header .nav-dropdown-toggle,.site-header .find-ride-button{height:42px;padding:0 13px;font-size:12px}
+ .site-header .find-ride-button{min-width:0}
+ .site-header .nav-dropdown-panel{right:0;top:calc(100% + 9px);min-width:min(245px,calc(100vw - 28px))}
+}
+@media(max-width:380px){
+ .site-header{padding:0 11px!important;gap:8px!important}
+ .site-header .logo{font-size:17px!important}
+ .site-header .header-actions{gap:6px}
+ .site-header .nav-dropdown-toggle,.site-header .find-ride-button{padding:0 10px;font-size:11px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="site-header">
-<a class="logo" href="/"><img class="brand-bike" src="/assets/favicon.svg" alt="">HIDDEN<b>RIDES</b></a>
-<nav class="header-links" aria-label="Main navigation">
-<a class="hide-mobile" href="/">Home</a>
-<a class="hide-mobile" href="/discover">Find a ride</a>
-<a class="header-cta" href="/#explore-trips">Featured trips</a>
-</nav>
-</header>
+<header class="site-header"><a class="logo" href="/"><img class="brand-bike" src="/assets/favicon.svg" alt="" style="filter:brightness(0) invert(1)">HIDDEN<b>RIDES</b></a><div class="header-actions"><div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span class="menu-chevron">⌄</span></button><nav id="site-menu" class="nav-dropdown-panel" aria-label="Main navigation"><a href="#explore">Explore</a><a href="#why">Our idea</a><a href="#how">How it works</a><a href="/motorcycle-rides-near-me">Rides near me</a><a href="/best-bike-rides-in-india">Best rides in India</a><a href="/how-to-plan-a-road-trip">How to plan a road trip</a><a href="/events">Events</a><a href="#faq">FAQs</a></nav></div><a class="find-ride-button" href="/discover">Find a ride</a></div></header>
 <main>
 <div class="eyebrow">Find your next escape</div>
 <h1>Explore trips.<br><span>Choose your next ride.</span></h1>
@@ -86,7 +111,35 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:#79838b;font-s
 </div>
 <div class="bottom-note">Not sure where to start? Visit <a href="/discover">Find a ride</a> to discover routes based on your location and travel preferences.</div>
 </main>
-<footer><span>© HiddenRides</span><span>Built for the journeys worth remembering.</span></footer>
+<footer class="footer home-footer" aria-label="HiddenRides footer">
+  <div class="home-footer-brand">
+    <a class="home-footer-logo" href="/" aria-label="HiddenRides home"><img class="home-footer-icon" src="/assets/favicon.svg" alt="">HIDDEN<span>RIDES</span></a>
+    <p>Discover roads worth getting lost on. Find the places, people and journeys that make every ride memorable.</p>
+  </div>
+  <div class="home-footer-links">
+    <div class="home-footer-column">
+      <h2>Explore</h2>
+      <a href="/">Home</a>
+      <a href="/discover">Find a ride</a>
+      <a href="/events">Events</a>
+      <a href="/motorcycle-rides-near-me">Rides near me</a>
+    </div>
+    <div class="home-footer-column">
+      <h2>HiddenRides</h2>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </div>
+  <div class="home-footer-bottom">
+    <p>© 2026 HiddenRides. All rights reserved.</p>
+    <p>Event details can change. Confirm with organisers before travelling.</p>
+  </div>
+</footer>
 </div>
+<script>
+(()=>{function initSiteMenu(){const dropdown=document.querySelector('.site-header .nav-dropdown');const toggle=document.querySelector('.site-header .nav-dropdown-toggle');const panel=document.querySelector('.site-header #site-menu');if(!dropdown||!toggle||!panel||toggle.dataset.menuReady)return;toggle.dataset.menuReady='1';const close=()=>{dropdown.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');};toggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=!dropdown.classList.contains('is-open');dropdown.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));});panel.addEventListener('click',e=>{if(e.target.closest('a'))close();});document.addEventListener('click',e=>{if(!dropdown.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();toggle.focus();}});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initSiteMenu);}else{initSiteMenu();}})();
+</script>
 </body>
 </html>
