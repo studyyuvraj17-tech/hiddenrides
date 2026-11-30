@@ -335,6 +335,9 @@ header nav a[href="discover"]:focus-visible{
 #explore-trips{padding:54px 0 62px}
 #explore-trips{display:block!important;visibility:visible!important;opacity:1!important}
 #explore-trips .trip-grid{display:block;width:100%;overflow:hidden;padding:2px 0 16px}
+#explore-trips .trip-grid{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#explore-trips .trip-grid.is-dragging{cursor:grabbing}
+#explore-trips .trip-card{-webkit-user-drag:none}
 #explore-trips .trip-track{display:flex;flex:0 0 auto;flex-wrap:nowrap;width:max-content;min-width:max-content;transform:translate3d(0,0,0);will-change:transform}
 #explore-trips .trip-group{display:flex;flex:0 0 auto;flex-wrap:nowrap;width:max-content;min-width:max-content;gap:18px;padding-right:18px}
 #explore-trips .trip-card{flex:0 0 clamp(280px,30vw,380px);display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#f7f7f5;color:#111315;text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
@@ -539,21 +542,48 @@ searchForm.addEventListener('submit',event=>{
   track.dataset.marqueeReady='1';
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let distance=0,offset=0,last=0,frame=0,paused=false;
-  const measure=()=>{distance=first.getBoundingClientRect().width; if(!Number.isFinite(distance)||distance<=0)distance=0;};
+  let pointerId=null,startX=0,startOffset=0,dragged=false,suppressClickUntil=0;
+  const wrap=value=>distance>0?((value%distance)+distance)%distance:0;
+  const render=()=>{track.style.transform='translate3d('+(-offset)+'px,0,0)';};
+  const measure=()=>{distance=first.getBoundingClientRect().width;if(!Number.isFinite(distance)||distance<=0)distance=0;offset=wrap(offset);render();};
   const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
   const tick=now=>{
    if(!last)last=now;
    const delta=Math.min((now-last)/1000,.05);last=now;
-   if(!paused&&distance>0){offset=(offset+14*delta)%distance;track.style.transform='translate3d('+(-offset)+'px,0,0)';}
+   if(!paused&&pointerId===null&&distance>0){offset=wrap(offset+14*delta);render();}
    frame=requestAnimationFrame(tick);
   };
-  const start=()=>{stop();last=0;if(reduced.matches){track.style.transform='none';return;}measure();if(distance>0)frame=requestAnimationFrame(tick);};
+  const start=()=>{stop();last=0;measure();if(!reduced.matches&&distance>0)frame=requestAnimationFrame(tick);};
+  viewport.addEventListener('pointerdown',e=>{
+   if(e.button!==0||pointerId!==null)return;
+   pointerId=e.pointerId;startX=e.clientX;startOffset=offset;dragged=false;paused=true;
+   viewport.classList.add('is-dragging');
+   try{viewport.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  viewport.addEventListener('pointermove',e=>{
+   if(e.pointerId!==pointerId)return;
+   const delta=e.clientX-startX;
+   if(Math.abs(delta)>5)dragged=true;
+   if(dragged&&distance>0){offset=wrap(startOffset-delta);render();e.preventDefault();}
+  });
+  const endDrag=e=>{
+   if(e.pointerId!==pointerId)return;
+   if(dragged)suppressClickUntil=Date.now()+450;
+   pointerId=null;viewport.classList.remove('is-dragging');
+   if(!viewport.matches(':hover')&&!viewport.contains(document.activeElement))paused=false;
+  };
+  viewport.addEventListener('pointerup',endDrag);
+  viewport.addEventListener('pointercancel',endDrag);
+  viewport.addEventListener('lostpointercapture',endDrag);
+  viewport.addEventListener('click',e=>{
+   if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();suppressClickUntil=0;}
+  },true);
   viewport.addEventListener('mouseenter',()=>paused=true);
-  viewport.addEventListener('mouseleave',()=>paused=false);
+  viewport.addEventListener('mouseleave',()=>{if(pointerId===null)paused=false;});
   viewport.addEventListener('focusin',()=>paused=true);
-  viewport.addEventListener('focusout',e=>{if(!viewport.contains(e.relatedTarget))paused=false;});
-  window.addEventListener('resize',()=>{const old=distance;measure();if(old>0&&distance>0)offset=offset%distance;else offset=0;});
-  if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{measure();if(distance>0)offset=offset%distance;}).observe(first);}
+  viewport.addEventListener('focusout',e=>{if(!viewport.contains(e.relatedTarget)&&pointerId===null)paused=false;});
+  window.addEventListener('resize',measure);
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(measure).observe(first);
   if(typeof reduced.addEventListener==='function')reduced.addEventListener('change',start);
   start();
  };
