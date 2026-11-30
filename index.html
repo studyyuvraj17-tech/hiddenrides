@@ -333,7 +333,11 @@ header nav a[href="discover"]:focus-visible{
 
 <style id="explore-trips-section">
 #explore-trips{padding:54px 0 62px}
-#explore-trips .trip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#explore-trips .trip-grid{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 16px;scroll-snap-type:x mandatory;scroll-padding:2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b7df00 #eef0eb}
+#explore-trips .trip-card{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+#explore-trips .trip-grid::-webkit-scrollbar{height:7px}
+#explore-trips .trip-grid::-webkit-scrollbar-track{background:#eef0eb;border-radius:10px}
+#explore-trips .trip-grid::-webkit-scrollbar-thumb{background:#b7df00;border-radius:10px}
 #explore-trips .trip-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#f7f7f5;color:#111315;text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 #explore-trips .trip-card:hover{transform:translateY(-4px);border-color:#c8d0c7;box-shadow:0 14px 32px rgba(17,19,21,.08)}
 #explore-trips .trip-photo{width:100%;aspect-ratio:16/8.5;object-fit:cover;display:block;background:#e9ece8}
@@ -344,8 +348,8 @@ header nav a[href="discover"]:focus-visible{
 #explore-trips .trip-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#111315;font-size:13px;font-weight:800}
 #explore-trips .trip-link span{color:#9bc400;font-size:20px;transition:transform .2s}
 #explore-trips .trip-card:hover .trip-link span{transform:translateX(4px)}
-@media(max-width:850px){#explore-trips .trip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){#explore-trips{padding:42px 0}#explore-trips .trip-grid{grid-template-columns:1fr;gap:13px}#explore-trips .trip-photo{aspect-ratio:16/9}#explore-trips .trip-copy{padding:16px}}
+@media(max-width:850px){#explore-trips .trip-card{flex-basis:48%}}
+@media(max-width:620px){#explore-trips{padding:42px 0}#explore-trips .trip-grid{gap:13px;scroll-padding:0 16px}#explore-trips .trip-card{flex-basis:86%;scroll-snap-align:center}#explore-trips .trip-photo{aspect-ratio:16/9}#explore-trips .trip-copy{padding:16px}}
 </style>
 
 </head>
@@ -381,6 +385,7 @@ header nav a[href="discover"]:focus-visible{
     </a>
     <a class="trip-card" href="/spiti-valley-bike-trip"><img class="trip-photo" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Spiti Valley high-altitude cold desert landscape" loading="lazy"><div class="trip-copy"><span class="trip-tag">🏔️ Himalayan adventure</span><h3>Spiti Valley Bike Trip</h3><p>Explore the Shimla–Kinnaur route, Kunzum Pass crossing, interactive map, itinerary and trip budget.</p><span class="trip-link">Explore trip <span>→</span></span></div></a>
     <a class="trip-card" href="/tawang-bike-trip"><img class="trip-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tawang_Monastery%2C_Arunachal_Pradesh.jpg" alt="Tawang Monastery in Arunachal Pradesh" loading="lazy"><div class="trip-copy"><span class="trip-tag">🏔️ Eastern Himalayan adventure</span><h3>Tawang Bike Trip</h3><p>Plan the ride through Bhalukpong, Dirang and Sela, with an interactive route map, permit guidance, itinerary and budget tools.</p><span class="trip-link">Explore trip <span>→</span></span></div></a>
+    <a class="trip-card" href="/nepal-bike-trip"><img class="trip-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Phewa_Lake,_Pokhara.jpg" alt="Phewa Lake and the Himalayan foothills near Pokhara, Nepal" loading="lazy"><div class="trip-copy"><span class="trip-tag">🏔️ Himalayan adventure</span><h3>Nepal Bike Ride</h3><p>Plan the Kathmandu–Pokhara–Muktinath ride with an interactive map, day-by-day itinerary, border guidance and budget tools.</p><span class="trip-link">Explore trip <span>→</span></span></div></a>
   </div>
 </section>
 
