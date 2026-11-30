@@ -1,5 +1,7 @@
 # Canonicalize legacy .html URLs to the clean URLs used by the sitemap and canonical tags.
 # Use explicit permanent redirects to avoid ambiguous platform-level redirect behavior.
+/explore-trips.html /explore-trips 301
+/explore-trips /explore-trips.html 200
 /chandigarh.html /chandigarh 301
 /ahmedabad.html /ahmedabad 301
 /jaipur.html /jaipur 301
