@@ -44,7 +44,7 @@ label.field{display:block;margin-bottom:13px;color:var(--muted);font-size:11px;f
 {n:"Kathmandu",d:"Day 6",t:"Nepal's capital. Complete vehicle entry formalities at the designated border crossing and allow time for valley traffic.",w:false,c:[27.7172,85.3240]},
 {n:"Pelling",d:"Day 8",t:"Continue east towards western Sikkim. Verify local permits, road status and accommodation before the mountain leg.",w:true,c:[27.3050,88.2390]},
 {n:"Gangtok",d:"Day 9",t:"Sikkim's capital and a practical base for checking access to high-altitude routes. Confirm current permit rules.",w:true,c:[27.3314,88.6138]},
-{n:"Nathula",d:"Day 10",t:"High-altitude border area. Access is controlled and may be restricted by weather, security or permit rules; do not assume the pass is open.",w:true,c:[27.3860,88.8300]},
+{n:"Nathula (out-and-back)",d:"Day 10 · optional excursion",t:"Permit-controlled high-altitude destination on the Indian side. This marker is shown for orientation only and is deliberately excluded from the through-route calculation to prevent map data snapping the route across the international border. Confirm current Indian-side access and permits locally.",w:true,c:[27.3860,88.8300]},
 {n:"Darjeeling",d:"Day 11",t:"Wind through hill roads to Darjeeling. Ride slowly on narrow bends and avoid night riding in fog or rain.",w:true,c:[27.0410,88.2663]},
 {n:"Siliguri",d:"Day 12",t:"Gateway to the eastern Himalaya. Refuel, rest and confirm hill-road and permit requirements before entering the plains.",w:false,c:[26.7271,88.3953]},
 {n:"Kishanganj",d:"Day 13",t:"Continue south-west through the Bihar corridor. Check weather, traffic and road conditions.",w:false,c:[26.1044,87.9540]},
@@ -95,7 +95,11 @@ async function drawMap(fit=true){
  let route=roadRouteCache[current];
  if(!route){
   try{
-   const points=coords.map(p=>p[1]+","+p[0]).join(";");
+   // Nathula is a permit-controlled high-altitude out-and-back, not a through-route.
+   // Keep its marker on the map, but do not send the router to the border waypoint:
+   // public routing data can snap it to the wrong side of the India–China boundary.
+   const routeStops=stops.map((p,i)=>({p,i})).filter(x=>x.p.n!=="Nathula");
+   const points=routeStops.map(x=>x.p.c[1]+","+x.p.c[0]).join(";");
    const response=await fetch("https://router.project-osrm.org/route/v1/driving/"+points+"?overview=full&geometries=geojson&steps=false");
    if(!response.ok)throw new Error("Routing service returned "+response.status);
    const data=await response.json();
