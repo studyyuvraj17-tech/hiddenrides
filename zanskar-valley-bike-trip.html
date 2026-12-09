@@ -62,7 +62,7 @@ m.on("click",()=>{setSelected(i,false);m.openPopup()});
 if(i===selected)m.bindTooltip(p.n,{permanent:true,direction:"top",offset:[0,-13],className:"stop-label"});
 activeMarkers.push(m)
 });
-const routeStops=stops;
+const routeStops=stops.filter((p,i)=>i===0||p.c.join(',')!==stops[i-1].c.join(','));
 const coordinates=routeStops.map(p=>p.c[1]+","+p.c[0]).join(";");
 const cacheKey=current;
 const status=$("roadRouteStatus");
@@ -70,18 +70,23 @@ status.textContent="Calculating road-following route from OpenStreetMap…";
 try{
 let route=roadRouteCache[cacheKey];
 if(!route){
-const url="https://router.project-osrm.org/route/v1/driving/"+coordinates+"?overview=full&geometries=geojson&steps=false";
-const response=await fetch(url,{headers:{Accept:"application/json"}});
+const url="https://router.project-osrm.org/route/v1/driving/"+coordinates+"?overview=full&geometries=geojson&steps=false&continue_straight=false&radiuses="+routeStops.map(()=>2000).join(";");
+const response=await fetch(url,{headers:{Accept:"application/json"},signal:typeof AbortSignal.timeout==="function"?AbortSignal.timeout(25000):undefined});
 if(!response.ok)throw new Error("Routing service returned "+response.status);
 const data=await response.json();
 if(data.code!=="Ok"||!data.routes||!data.routes[0])throw new Error(data.code||"No road route found");
-route={geometry:data.routes[0].geometry,distance:data.routes[0].distance};
+if(!data.waypoints||data.waypoints.length!==routeStops.length||data.waypoints.some(w=>w.distance>2000))throw new Error("A stop could not be matched to a nearby road");
+const geometry=data.routes[0].geometry;if(!geometry||geometry.type!=="LineString"||geometry.coordinates.length<2)throw new Error("Incomplete road geometry");
+const near=(a,b)=>{const rad=Math.PI/180;return 6371000*2*Math.asin(Math.min(1,Math.sqrt(Math.sin((a[1]-b[1])*rad/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin((a[0]-b[0])*rad/2)**2)))};
+let cursor=0;for(const w of data.waypoints){let found=false;for(let i=cursor;i<geometry.coordinates.length;i++){if(near(geometry.coordinates[i],w.location)<250){cursor=i;found=true;break}}if(!found)throw new Error("Road geometry does not visit every stop in order")}
+route={geometry,distance:data.routes[0].distance};
+
 roadRouteCache[cacheKey]=route
 }
 if(requestId!==routeRequestId)return;
 L.geoJSON(route.geometry,{style:{color,weight:5,opacity:.95,lineCap:"round",lineJoin:"round"}}).addTo(routeLayer);
 $("stats").querySelector(".map-side-stat b").textContent="~"+Math.round(route.distance/1000)+" km";
-status.textContent="Road-following line: routed along mapped roads using OpenStreetMap data. "+(current==="outbound"?"Zanskar Valley local excursions are marked separately and are not joined by a guessed straight line.":"");
+status.textContent="Road-following route through itinerary stops. Verify current motorcycle access and road conditions.";
 }catch(error){
 if(requestId!==routeRequestId)return;
 status.textContent="Road route could not load right now. No straight-line substitute is shown; reload the page or try again later.";
