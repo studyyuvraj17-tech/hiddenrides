@@ -307,7 +307,7 @@ Object.assign(imageMap,{
 });
 (()=>{
 const key=new URLSearchParams(location.search).get('place')||'';
-const staticSeoSlugs=new Set(['badli-bheruji','nandi-hills','skandagiri','savandurga','yg-gudda-dam','manchanabele','ramanagara','hesaraghatta','devanahalli','mekedatu-sangama','beri-ganga-waterfall','guda-bishnoi','arna-jharna','balsamand','ghoda-ghati-hills','indroka-windmills','jhanwar-road','kaylana','khejarli','osian','sohna']);
+const staticSeoSlugs=new Set(['sambhar-lake','amer-jaigarh','nahargarh','badli-bheruji','nandi-hills','skandagiri','savandurga','yg-gudda-dam','manchanabele','ramanagara','hesaraghatta','devanahalli','mekedatu-sangama','beri-ganga-waterfall','guda-bishnoi','arna-jharna','balsamand','ghoda-ghati-hills','indroka-windmills','jhanwar-road','kaylana','khejarli','osian','sohna']);
 if(!key){location.replace('/discover');return;}
 if(staticSeoSlugs.has(key)){location.replace('/rides/'+encodeURIComponent(key));return;}
 
