@@ -71,7 +71,7 @@ try{
 let route=roadRouteCache[cacheKey];
 if(!route){
 const url="https://router.project-osrm.org/route/v1/driving/"+coordinates+"?overview=full&geometries=geojson&steps=false&continue_straight=false&radiuses="+routeStops.map(()=>2000).join(";");
-const response=await fetch(url,{headers:{Accept:"application/json"}});
+const response=await fetch(url,{headers:{Accept:"application/json"},signal:typeof AbortSignal.timeout==="function"?AbortSignal.timeout(25000):undefined});
 if(!response.ok)throw new Error("Routing service returned "+response.status);
 const data=await response.json();
 if(data.code!=="Ok"||!data.routes||!data.routes[0])throw new Error(data.code||"No road route found");
