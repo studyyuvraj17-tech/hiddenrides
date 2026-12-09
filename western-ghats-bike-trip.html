@@ -62,7 +62,7 @@ m.on("click",()=>{setSelected(i,false);m.openPopup()});
 if(i===selected)m.bindTooltip(p.n,{permanent:true,direction:"top",offset:[0,-13],className:"stop-label"});
 activeMarkers.push(m)
 });
-const routeStops=stops;
+const routeStops=stops.filter((p,i)=>i===0||p.c.join(",")!==stops[i-1].c.join(","));
 const coordinates=routeStops.map(p=>p.c[1]+","+p.c[0]).join(";");
 const cacheKey=current;
 const status=$("roadRouteStatus");
@@ -70,24 +70,28 @@ status.textContent="Calculating road-following route from OpenStreetMap…";
 try{
 let route=roadRouteCache[cacheKey];
 if(!route){
-const url="https://router.project-osrm.org/route/v1/driving/"+coordinates+"?overview=full&geometries=geojson&steps=false";
+const url="https://router.project-osrm.org/route/v1/driving/"+coordinates+"?overview=full&geometries=geojson&steps=false&continue_straight=false&radiuses="+routeStops.map(()=>2000).join(";");
 const response=await fetch(url,{headers:{Accept:"application/json"}});
 if(!response.ok)throw new Error("Routing service returned "+response.status);
 const data=await response.json();
 if(data.code!=="Ok"||!data.routes||!data.routes[0])throw new Error(data.code||"No road route found");
-route={geometry:data.routes[0].geometry,distance:data.routes[0].distance};
+if(!data.waypoints||data.waypoints.length!==routeStops.length||data.waypoints.some(w=>w.distance>2000))throw new Error("A stop could not be matched to a nearby road");
+const geometry=data.routes[0].geometry;if(!geometry||geometry.type!=="LineString"||geometry.coordinates.length<2)throw new Error("Incomplete road geometry");
+const near=(a,b)=>{const rad=Math.PI/180;return 6371000*2*Math.asin(Math.min(1,Math.sqrt(Math.sin((a[1]-b[1])*rad/2)**2+Math.cos(a[1]*rad)*Math.cos(b[1]*rad)*Math.sin((a[0]-b[0])*rad/2)**2)))};
+let cursor=0;for(const w of data.waypoints){let found=false;for(let i=cursor;i<geometry.coordinates.length;i++){if(near(geometry.coordinates[i],w.location)<250){cursor=i;found=true;break}}if(!found)throw new Error("Road geometry does not visit every stop in order")}
+route={geometry,distance:data.routes[0].distance};
 roadRouteCache[cacheKey]=route
 }
 if(requestId!==routeRequestId)return;
 L.geoJSON(route.geometry,{style:{color,weight:5,opacity:.95,lineCap:"round",lineJoin:"round"}}).addTo(routeLayer);
 $("stats").querySelector(".map-side-stat b").textContent="~"+Math.round(route.distance/1000)+" km";
-status.textContent="Road-following line: routed along mapped roads using OpenStreetMap data. "+(current==="outbound"?"Western Ghats local excursions are marked separately and are not joined by a guessed straight line.":"");
+status.textContent="Road-following route through all itinerary stops. Routing may use inland detours; verify motorcycle access locally.";
 }catch(error){
 if(requestId!==routeRequestId)return;
 status.textContent="Road route could not load right now. No straight-line substitute is shown; reload the page or try again later.";
 console.warn("Western Ghats road routing unavailable:",error)
 }
-if(fit){const b=L.featureGroup([routeLayer,markerLayer]).getBounds();if(b.isValid())mapInstance.fitBounds(b,{padding:[35,35],maxZoom:9})}
+if(fit){mapInstance.invalidateSize();const b=L.featureGroup([routeLayer,markerLayer]).getBounds();if(b.isValid())mapInstance.fitBounds(b,{padding:[35,35],maxZoom:9})}
 }
 function initMap(){if(!window.L||mapInstance)return;mapInstance=L.map("interactiveMap",{scrollWheelZoom:false}).setView(ROUTES[current].stops[0].c,7);const road=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}),terrain=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map data &copy; OpenStreetMap contributors, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a>'});road.addTo(mapInstance);L.control.layers({"Road map":road,"Terrain":terrain},null,{collapsed:true}).addTo(mapInstance);mapInstance.on("click",()=>mapInstance.scrollWheelZoom.enable());drawMap()}
 function setSelected(i,pan=true){selected=i;drawDetail();drawDays();drawMap(false);if(pan&&mapInstance){mapInstance.flyTo(ROUTES[current].stops[i].c,Math.max(8,mapInstance.getZoom()),{duration:.6});activeMarkers[i]?.openPopup()}}
