@@ -241,7 +241,7 @@
 @keyframes hr-mark{from{transform:translateY(7px) rotate(-5deg);opacity:.45}to{transform:translateY(0) rotate(0);opacity:1}}
 @keyframes hr-hero-chip{from{transform:translateY(5px);opacity:.25}to{transform:translateY(0);opacity:1}}
 @keyframes hr-budget-glow{0%{opacity:.3;transform:scale(.75)}100%{opacity:1;transform:scale(1)}}
-.motion-ready:not(.motion-off) .hero-picture img{animation:hr-hero-photo 1.25s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .hero-picture img{animation:hr-hero-photo 1.25s var(--motion-ease) backwards}
 .motion-ready:not(.motion-off) .hero-compass svg{animation:hr-compass 1s .25s var(--motion-spring) both}
 .motion-ready:not(.motion-off) .hero-photo-caption{animation:hr-hero-caption .7s .3s var(--motion-ease) both}
 .motion-ready:not(.motion-off) .hero-picture-tag{animation:hr-enter .55s .22s var(--motion-ease) both}
@@ -259,6 +259,14 @@
 .motion-off .hero-picture>img,.motion-off .route-image img{transform:none!important}
 @media print{.intro{display:block;padding:0}.intro-copy{padding:0}.intro h1{font-size:30pt;letter-spacing:-1px}.intro h1 span{background:none}.hero-actions,.hero-meta,.hero-utility,.section-mark{display:none!important}.section-head h2{font-size:20pt}}
 
+
+/* Finish the hero entrance without locking its subsequent hover transforms. */
+.intro h1 span{background-repeat:no-repeat;background-size:100% 100%}
+@keyframes hr-highlight{from{background-size:0 100%}to{background-size:100% 100%}}
+.motion-ready:not(.motion-off) .intro h1 span{animation:hr-highlight .65s .4s var(--motion-ease) backwards}
+.motion-ready:not(.motion-off) .intro-copy>p{animation:hr-enter .55s .18s var(--motion-ease) both}
+@media(prefers-reduced-motion:reduce){.intro h1 span{background-size:100% 100%}}
+@media print{.intro h1 span{background:none!important}}
 </style>
 </head><body><div class="motion-progress" id="page-motion-progress" aria-hidden="true"></div><a class="skip" href="#main">Skip to planner</a>
 <div class="wrap"><header class="site-header"><a class="logo" href="/"><img class="brand-bike" src="/assets/favicon.svg" alt="">HIDDEN<b>RIDES</b></a><div class="header-actions"><div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span class="menu-chevron">⌄</span></button><nav id="site-menu" class="nav-dropdown-panel" aria-label="Main navigation"><a href="/#explore">Explore</a><a href="/#why">Our idea</a><a href="/#how">How it works</a><a href="/motorcycle-rides-near-me">Rides near me</a><a href="/best-bike-rides-in-india">Best rides in India</a><a href="/how-to-plan-a-road-trip" aria-current="page">How to plan a road trip</a><a href="/explore-trips">Explore trips</a><a href="/ride-map">Ride map</a><a href="/events">Events</a><a href="/#faq">FAQs</a></nav></div><a class="find-ride-button" href="/discover">Find a ride</a></div></header></div>
