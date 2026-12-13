@@ -58,7 +58,7 @@ function install(){
  field('speed','Assumed moving average (km/h)',35,1,100);
  field('visit','Visit / walking time (hours total)',1,0,720);
  field('breaks','Breaks / delays (hours total)',0.5,0,720);
- section.append(f,el('p',suggested?'Distance prefilled only from the guide’s explicit one-way/return label (upper end if a range). Confirm the actual full route before relying on it.':'Distance not prefilled because the guide does not explicitly establish a one-way or round-trip figure. Enter your mapped distance. Zero extra expenses are placeholders, not free admission.'));
+ const inputsPanel=el('details');inputsPanel.open=false;inputsPanel.append(el('summary','Edit route, fuel, time and expenses'),f);section.append(inputsPanel,el('p',suggested?'Distance prefilled only from the guide’s explicit one-way/return label (upper end if a range). Confirm the actual full route before relying on it.':'Distance not prefilled because the guide does not explicitly establish a one-way or round-trip figure. Enter your mapped distance. Zero extra expenses are placeholders, not free admission.'));
  const output=el('div',null,'hrp-output');output.setAttribute('aria-live','polite');section.append(output);
  const actions=el('div',null,'hrp-actions');section.append(actions);
  function button(label,fn,parent=actions){const b=el('button',label);b.type='button';b.addEventListener('click',fn);parent.append(b);return b}
