@@ -3,399 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f4ef">
-<title>Plan a Ride That Feels Like Yours | HiddenRides</title>
-<meta name="description" content="Build a smarter road trip with HiddenRides. Plan your route, split fuel and stay costs, shape each riding day and keep your pre-ride checklist in one place.">
+<meta name="theme-color" content="#191e1a">
+<title>Road Trip Planner India: Budget, Itinerary & Checklist | HiddenRides</title>
+<meta name="description" content="Plan a motorcycle or car road trip in India. Calculate fuel and group costs in rupees, edit daily stops and distances, track a packing checklist and save or print your trip.">
 <link rel="canonical" href="https://hiddenrides.com/how-to-plan-a-road-trip">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HiddenRides">
 <meta property="og:url" content="https://hiddenrides.com/how-to-plan-a-road-trip">
-<meta property="og:title" content="Plan a Ride That Feels Like Yours | HiddenRides">
-<meta property="og:description" content="Your route, your pace, your budget. Make the plan before the ride becomes a story.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Plan a Ride That Feels Like Yours | HiddenRides">
-<meta name="twitter:description" content="Build a route, estimate the real cost and get road-ready.">
+<meta property="og:title" content="Road Trip Planner India | HiddenRides">
+<meta property="og:description" content="Route, fuel budget, daily itinerary and pre-departure checklist in one free planner.">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/footer.css">
-<script src="/assets/mobile-ready.js" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
-:root{--ink:#17211d;--muted:#69756e;--paper:#f5f4ef;--white:#fff;--line:#e2e5dc;--lime:#c7e66b;--green:#315c43;--deep:#1c382b;--orange:#e98b58;--shadow:0 18px 55px rgba(29,49,37,.09);--max:1160px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
-.site-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:20}.logo{font-family:Manrope,sans-serif;font-size:22px;font-weight:900;letter-spacing:-1.4px}.logo b{color:var(--green)}.brand-bike{width:23px;height:23px;object-fit:contain;vertical-align:-5px;margin-right:7px}
-.header-actions{display:flex;align-items:center;gap:10px}.nav-dropdown{position:relative}.nav-dropdown-toggle,.find-ride{height:42px;padding:0 17px;border:1px solid #d3d9cf;border-radius:999px;background:transparent;font-size:12px;font-weight:800;color:var(--ink)}.find-ride{background:var(--deep);border-color:var(--deep);color:#fff}.nav-dropdown-panel{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:230px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);flex-direction:column}.nav-dropdown.is-open .nav-dropdown-panel{display:flex}.nav-dropdown-panel a{padding:10px 12px;border-radius:8px;font-size:13px}.nav-dropdown-panel a:hover{background:#f1f4ec;color:var(--green)}
-.hero{padding:66px 0 54px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:540px;height:540px;border-radius:50%;right:-100px;top:-180px;background:radial-gradient(circle,rgba(199,230,107,.5),rgba(199,230,107,0) 68%);pointer-events:none}.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:2px;background:var(--orange)}h1,h2,h3,p{margin-top:0}.hero h1{font:800 clamp(46px,6.3vw,78px)/.99 Manrope,sans-serif;letter-spacing:-4.8px;max-width:650px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero-copy>p{max-width:550px;color:var(--muted);font-size:15px;line-height:1.8}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-size:12px;font-weight:900;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:var(--green)}.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-light:hover{background:#edf2e8;color:var(--ink)}.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}.hero-tags span{font-size:10px;color:#59675e;border:1px solid #dce2d7;background:rgba(255,255,255,.58);border-radius:999px;padding:7px 10px}
-.hero-art{position:relative;min-height:390px;border-radius:28px;overflow:hidden;background:#314e3d;box-shadow:var(--shadow)}.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82)}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,15,.04) 25%,rgba(8,22,15,.72))}.art-note{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;color:white}.art-note small{display:block;color:#d8e6d5;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.art-note strong{display:block;font:800 27px/1.15 Manrope,sans-serif;margin-top:7px;max-width:360px}.floating-stamp{position:absolute;z-index:2;right:18px;top:18px;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--lime);color:var(--deep);font-size:10px;line-height:1.2;font-weight:900;transform:rotate(9deg)}
-.section{padding:58px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:23px}.section-kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);font-weight:900;margin-bottom:8px}.section-head h2{font:800 clamp(27px,3.6vw,40px)/1.1 Manrope,sans-serif;letter-spacing:-1.7px;margin:0}.section-head p{max-width:440px;color:var(--muted);font-size:12px;line-height:1.7;margin:0}
-.planner-shell{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 8px 30px rgba(29,49,37,.035)}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}.panel h3{font:800 18px Manrope,sans-serif;margin:0}.step-pill{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:var(--green);background:#edf4e4;border-radius:999px;padding:7px 10px}.panel-intro{font-size:11px;color:var(--muted);margin:5px 0 19px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;font-size:10px;font-weight:900;color:#45534a;margin-bottom:6px}.field input,.field select{width:100%;min-width:0;border:1px solid #dce2d9;border-radius:10px;background:#fbfcf9;padding:12px 11px;color:var(--ink);font-size:12px;outline:none}.field input:focus,.field select:focus{border-color:#7e9c55;box-shadow:0 0 0 3px rgba(126,156,85,.13)}.field-help{font-size:9px;color:#879189;margin-top:5px;display:block}.vehicle-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{display:flex;align-items:center;gap:8px;border:1px solid #dce2d9;border-radius:10px;padding:10px;font-size:11px;font-weight:800;cursor:pointer}.choice:has(input:checked){border-color:#789b50;background:#f2f7e9}.choice input{accent-color:var(--green)}
-.budget-panel{position:sticky;top:16px;background:var(--deep);color:#fff;border-color:var(--deep);overflow:hidden}.budget-panel:before{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-100px;border-radius:50%;background:radial-gradient(circle,rgba(199,230,107,.23),transparent 70%);pointer-events:none}.budget-panel>*{position:relative}.budget-panel h3{color:#fff}.budget-panel .panel-intro{color:#c1d0c3}.budget-label{font-size:10px;color:#d2e0d1;margin-top:18px}.budget-total{font:800 clamp(38px,5vw,53px)/1 Manrope,sans-serif;color:var(--lime);letter-spacing:-2px;margin:8px 0 5px}.budget-sub{font-size:10px;color:#c1d0c3}.budget-lines{display:grid;gap:10px;margin:21px 0}.budget-line{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.14);font-size:11px;color:#d4dfd6}.budget-line strong{color:#fff;font-variant-numeric:tabular-nums}.budget-line.total{font-weight:900;color:#fff}.budget-foot{font-size:9px;line-height:1.6;color:#b4c5b7}.budget-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.budget-actions .btn{font-size:10px;padding:10px 13px}.budget-actions .btn-light{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
-.quick-routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.route-card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:transform .22s,box-shadow .22s}.route-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.route-photo{height:160px;position:relative;overflow:hidden;background:#dce3d9}.route-photo img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.route-card:hover .route-photo img{transform:scale(1.045)}.route-tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 9px;font-size:9px;font-weight:900;color:var(--green)}.route-content{padding:16px}.route-content h3{font:800 16px Manrope,sans-serif;margin:0 0 6px}.route-content p{font-size:10px;color:var(--muted);line-height:1.65;min-height:50px;margin:0 0 12px}.route-meta{display:flex;gap:7px;flex-wrap:wrap}.route-meta span{background:#f1f4ed;border-radius:999px;padding:6px 8px;color:#52654f;font-size:9px;font-weight:800}.route-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.route-actions button{border:0;background:transparent;color:var(--green);font-size:10px;font-weight:900;padding:0}.route-actions a{font-size:10px;color:#7c877e;text-decoration:underline;text-underline-offset:3px}
-.itinerary-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:15px;align-items:start}.control-stack{display:grid;gap:12px}.itinerary-output{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-height:190px}.itinerary-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.itinerary-title-row h3{font:800 17px Manrope,sans-serif;margin:0}.live-chip{font-size:9px;color:var(--green);font-weight:900;background:#edf4e4;padding:6px 9px;border-radius:999px}.day-list{display:grid;gap:9px}.day-item{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px;border:1px solid #e8ebe4;border-radius:12px;background:#fbfcf9}.day-item b{font-size:10px;color:var(--green);letter-spacing:.08em}.day-item strong{display:block;font-size:11px}.day-item p{font-size:10px;color:var(--muted);line-height:1.55;margin:3px 0 0}.map-panel{margin-top:13px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.map-head{display:flex;justify-content:space-between;gap:12px;padding:12px 15px}.map-head strong{font-size:11px}.map-head a{font-size:10px;color:var(--green);font-weight:900}.route-map{width:100%;height:265px;border:0;display:block;background:#e9eee7}
-.check-panel{padding:23px}.progress-top{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:var(--muted);font-weight:800}.progress-top strong{color:var(--green)}.progress-track{height:8px;border-radius:99px;background:#e9ede5;margin:10px 0 17px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check-item{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fbfcf9;font-size:10px;color:#45534a;cursor:pointer}.check-item input{accent-color:var(--green);margin-top:2px;flex:0 0 auto}.check-item:has(input:checked){background:#f2f7e9;border-color:#cbdcb4}
-.tip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tip-card{padding:17px;background:#fff;border:1px solid var(--line);border-radius:15px}.tip-num{font:800 22px Manrope,sans-serif;color:#b1c88d}.tip-card h3{font:800 13px Manrope,sans-serif;margin:10px 0 5px}.tip-card p{font-size:10px;color:var(--muted);line-height:1.65;margin:0}
-.faq-list{display:grid;gap:8px;max-width:850px}.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 16px}.faq summary{list-style:none;cursor:pointer;padding:15px 25px 15px 0;position:relative;font-size:11px;font-weight:900}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";position:absolute;right:2px;top:9px;color:var(--green);font-size:20px}.faq[open] summary:after{content:"−"}.faq p{font-size:10px;line-height:1.7;color:var(--muted);margin:0;padding:0 0 15px}
-.last-call{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--lime);padding:27px 30px;border-radius:20px}.last-call h2{font:800 clamp(22px,3vw,31px)/1.1 Manrope,sans-serif;letter-spacing:-1px;margin:0 0 7px}.last-call p{font-size:11px;color:#43533b;margin:0;max-width:650px}.last-call .btn{background:var(--deep);white-space:nowrap}
-.footer{padding:34px 0 25px;display:grid;grid-template-columns:1.2fr 1fr;gap:25px;color:#78837b;font-size:10px}.footer-brand p{max-width:340px;line-height:1.7}.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:14px}.footer-links div{display:grid;align-content:start;gap:8px}.footer-links strong{color:var(--ink);font-size:10px}.footer-links a:hover{color:var(--green)}.footer-bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;gap:15px}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr  .85fr;gap:22px}.planner-shell{grid-template-columns:1fr}.budget-panel{position:relative;top:auto}.quick-routes{grid-template-columns:repeat(2,1fr)}.tip-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.wrap{width:min(100% - 30px,var(--max))}.site-header{height:66px}.logo{font-size:19px}.header-actions{gap:6px}.nav-dropdown-toggle,.find-ride{height:39px;padding:0 12px;font-size:10px}.nav-dropdown-panel{position:fixed;top:72px;right:15px;width:min(260px,calc(100vw - 30px));z-index:30}.hero{padding:42px 0 35px}.hero-grid{grid-template-columns:1fr;gap:22px}.hero h1{font-size:clamp(45px,13vw,64px);letter-spacing:-3.5px}.hero-copy>p{font-size:13px}.hero-art{min-height:260px}.section{padding:42px 0}.section-head{display:block}.section-head p{margin-top:8px}.panel{padding:17px}.form-grid{gap:11px}.quick-routes{grid-template-columns:1fr}.route-photo{height:185px}.route-content p{min-height:0}.itinerary-grid{grid-template-columns:1fr}.check-grid{grid-template-columns:1fr}.tip-grid{grid-template-columns:1fr 1fr}.last-call{display:block;padding:23px}.last-call .btn{margin-top:16px}.footer{grid-template-columns:1fr}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:6px}}
-@media(max-width:380px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.tip-grid{grid-template-columns:1fr}}
-@media print{body{background:#fff}.site-header,.hero-art,.hero-actions,.budget-actions,.quick-routes,.last-call,.footer,.map-panel iframe{display:none!important}.wrap{width:100%}.hero{padding:10px 0}.section{padding:18px 0}.panel,.itinerary-output,.check-panel{box-shadow:none;break-inside:avoid}.budget-panel{background:#fff;color:#111;border:1px solid #aaa}.budget-panel h3,.budget-panel .budget-total,.budget-panel .budget-line strong,.budget-panel .budget-line,.budget-panel .budget-foot,.budget-panel .panel-intro{color:#111}.budget-panel:before{display:none}.route-map{display:none}}
-
-
-/* Shared HiddenRides homepage design system */
-
-
-/* Shared HiddenRides homepage design system */
-:root{--bg:#fff;--panel:#f7f7f5;--panel2:#f1f2ef;--text:#111315;--muted:#626b72;--line:#e2e5e7;--lime:#dfff32;--max:1180px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:#fff;color:#111315;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
-.wrap{width:min(var(--max),92%);margin:auto}
-.site-header{height:78px;display:flex;align-items:center;justify-content:space-between;position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(var(--max),92%);z-index:30;border:0;color:#fff}
-.logo{font-size:23px;font-weight:950;letter-spacing:-1.5px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.logo b{color:var(--lime)}.brand-bike{width:1.05em;height:1.05em;object-fit:contain;vertical-align:-.12em;margin-right:5px;filter:brightness(0) invert(1)}
-.header-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
-.nav-dropdown{position:relative}
-.nav-dropdown-toggle,.find-ride-button{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 22px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.09);color:#fff!important;text-decoration:none;font:inherit;font-size:14px;font-weight:750;white-space:nowrap;cursor:pointer;backdrop-filter:blur(8px)}
-.find-ride-button{background:rgba(255,255,255,.12);min-width:150px}
-.nav-dropdown-toggle:hover,.find-ride-button:hover{background:rgba(255,255,255,.2)}
-.menu-chevron{font-size:17px;line-height:1;transition:transform .18s ease}
-.nav-dropdown.is-open .menu-chevron{transform:rotate(180deg)}
-.nav-dropdown-panel{display:none;position:absolute;top:calc(100% + 12px);right:0;min-width:230px;padding:9px;background:rgba(16,21,24,.97);border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 18px 45px rgba(0,0,0,.32);z-index:100;flex-direction:column;gap:2px}
-.nav-dropdown.is-open .nav-dropdown-panel{display:flex}
-.nav-dropdown-panel a{display:block;padding:11px 13px;border-radius:8px;color:#fff!important;text-decoration:none;font-size:14px;white-space:nowrap}
-.nav-dropdown-panel a:hover,.nav-dropdown-panel a:focus-visible{background:rgba(255,255,255,.12);color:var(--lime)!important}
-.hero{width:100vw;margin-left:calc(50% - 50vw);min-height:690px;display:flex;align-items:center;position:relative;text-align:left;padding:120px max(4vw,48px) 82px;overflow:hidden;background:#0a0c0e}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.18) 76%,rgba(0,0,0,.08) 100%);z-index:1;pointer-events:none}
-.hero-grid{position:relative;z-index:2;display:block;width:min(1180px,100%);min-height:488px;display:flex;align-items:center;margin:auto}
-.hero-copy{max-width:720px;color:#fff}
-.eyebrow{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.24);background:rgba(13,17,20,.7);border-radius:999px;padding:8px 13px;font-size:12px;color:#cbd0d4;letter-spacing:.08em}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(223,255,50,.55)}
-.hero h1{position:relative;font-size:clamp(48px,7.4vw,88px);line-height:.94;letter-spacing:-5px;max-width:850px;margin:25px 0 23px;color:#fff;font-weight:850}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.hero-copy>p{position:relative;max-width:650px;margin:0 0 34px;color:#c3cbd0;font-size:17px;line-height:1.65}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;background:var(--lime);color:#080a0b;border-radius:12px;padding:14px 21px;font-size:14px;font-weight:900;transition:transform .2s,filter .2s}
-.btn:hover{filter:brightness(.95);transform:translateY(-2px);background:var(--lime);color:#080a0b}
-.btn-light{background:rgba(17,21,24,.76);border:1px solid rgba(255,255,255,.35);color:#fff}
-.btn-light:hover{background:rgba(255,255,255,.16);color:#fff}
-.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}
-.hero-tags span{font-size:11px;color:#e1e5e7;border:1px solid rgba(255,255,255,.22);background:rgba(10,13,15,.48);border-radius:999px;padding:7px 10px}
-.hero-art{position:absolute;z-index:-1;top:-120px;bottom:-82px;left:calc((min(1180px,100vw - 96px) - 100vw)/2);right:calc((min(1180px,100vw - 96px) - 100vw)/2);border-radius:0;min-height:0;background:#0a0c0e;box-shadow:none}
-.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
-.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.18) 76%,rgba(0,0,0,.08) 100%)}.floating-stamp,.art-note{display:none}
-.section{padding:62px 0;border-top:1px solid var(--line);background:#fff}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
-.section-head h2{margin:0;font-size:30px;letter-spacing:-1.3px;color:#111315}
-.section-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
-.section-kicker{color:#626b72;font-size:11px;letter-spacing:.12em;font-weight:850}
-.section-head h2{font-size:clamp(28px,3vw,34px);letter-spacing:-1.5px;font-weight:850}
-.panel,.itinerary-output,.map-panel,.check-panel{background:#f7f7f5;border:1px solid var(--line);border-radius:20px;box-shadow:none}
-.panel{padding:22px}.panel h3,.itinerary-title-row h3{font-size:18px;font-weight:850;color:#111315}
-.panel-intro{color:var(--muted)}.step-pill,.live-chip{background:#eff6c9;color:#303a0a}
-.field label{color:#4e575d}.field input,.field select{background:#fff;border-color:#d9dde0;color:#111315;border-radius:10px}
-.field input:focus,.field select:focus{border-color:#9bc400;box-shadow:0 0 0 3px rgba(183,223,0,.18)}
-.field-help{color:#737d85}.choice{background:#fff;border-color:#d9dde0;color:#293238}.choice:has(input:checked){border-color:#9bc400;background:#f5f9e7}.choice input{accent-color:#9bc400}
-.budget-panel{background:#111518;color:#fff;border-color:#252c32;box-shadow:none}
-.budget-panel:before{background:radial-gradient(circle,rgba(223,255,50,.15),transparent 70%)}
-.budget-panel h3{color:#fff}.budget-panel .panel-intro,.budget-sub,.budget-foot{color:#b7c0c6}
-.budget-label{color:#cbd0d4}.budget-total{color:var(--lime)}.budget-line{color:#d4d9dd;border-color:#343b40}.budget-line strong{color:#fff}
-.budget-actions .btn{background:var(--lime);color:#080a0b}.budget-actions .btn-light{background:#20262a;border-color:#41494f;color:#fff}
-.quick-routes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
-.route-card{min-height:185px;padding:0;border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,#f7f7f5,#f1f2ef);color:#111315;transition:.2s;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:none}
-.route-card:after{content:"";position:absolute;width:100px;height:100px;right:-45px;bottom:-45px;border-radius:50%;background:rgba(183,223,0,.10);pointer-events:none}
-.route-card:hover{transform:translateY(-4px);border-color:#bfc5c9;box-shadow:0 12px 28px rgba(17,19,21,.07)}
-.route-photo{display:none}.route-content .icon{font-size:27px;line-height:1}.route-content{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;padding:20px}
-.route-tag{position:static;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#eff6c9;color:#303a0a;font-size:10px;font-weight:850;letter-spacing:.2px}
-.route-content h3{font-size:17px;font-weight:850;letter-spacing:-.3px;margin:20px 0 8px;color:#111315}
-.route-content p{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.5;min-height:54px}
-.route-meta{display:flex;gap:6px;flex-wrap:wrap}.route-meta span{background:#e9ece8;color:#465158;border-radius:999px;padding:5px 7px;font-size:9px;font-weight:750}
-.route-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:13px;border-top:1px solid #e2e5e7}
-.route-actions button{border:0;background:transparent;color:#111315;font-size:11px;font-weight:850;padding:0}
-.route-actions a{font-size:10px;color:#626b72;text-decoration:underline;text-underline-offset:3px}
-.itinerary-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:15px;align-items:start}
-.itinerary-output{padding:20px;min-height:190px}.day-item{background:#fff;border-color:#e2e5e7}.day-item b{color:#719000}.day-item p{color:var(--muted)}
-.map-panel{overflow:hidden}.map-head{background:#f7f7f5}.map-head a{color:#526900}.route-map{background:#e9ece8}
-.check-panel{padding:23px}.progress-track{background:#e2e5e7}.progress-fill{background:#9bc400}
-.check-item{background:#fff;border-color:#e2e5e7;color:#465158}.check-item input{accent-color:#9bc400}.check-item:has(input:checked){background:#f5f9e7;border-color:#cbdc9a}
-.tip-card{background:#f7f7f5;border:1px solid var(--line);border-radius:18px;box-shadow:none}.tip-num{color:#719000}.tip-card h3{color:#111315}.tip-card p{color:var(--muted)}
-.faq{background:#f7f7f5;border:1px solid var(--line);border-radius:14px}.faq summary{color:#111315}.faq summary:after{color:#9bc400}.faq p{color:var(--muted)}
-.last-call{background:#f7f7f5;border:1px solid var(--line);border-radius:20px}.last-call h2{color:#111315}.last-call p{color:#626b72}.last-call .btn{background:var(--lime);color:#111315}
-.footer.home-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);align-items:start;gap:28px 6%;width:min(1180px,92%);margin:36px auto 32px;padding:32px 40px 24px;border:4px solid #bfff00;border-radius:28px;background:#1a1a1a;color:#f4f4f1;font-size:14px;line-height:1.5}
-.home-footer-brand{max-width:520px}.home-footer-logo{display:inline-flex;align-items:center;gap:9px;color:#f4f4f1;font-size:30px;font-weight:900;letter-spacing:-1.5px;line-height:1}
-.home-footer-icon{display:block;width:30px;height:30px;object-fit:contain;filter:brightness(0) invert(1)}
-.home-footer-logo span{color:#bfff00}.home-footer-brand p{max-width:440px;margin:16px 0 0;color:#b8b8b8;font-size:15px;line-height:1.6}
-.home-footer-links{display:grid;grid-template-columns:1fr 1fr;gap:24px}.home-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.home-footer-column h2{margin:0 0 4px;color:#bfff00;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.home-footer-column a{color:#dededb;font-size:14px;line-height:1.4}.home-footer-column a:hover{color:#bfff00}
-.home-footer-bottom{grid-column:1/-1;display:grid;gap:5px;margin-top:4px;padding-top:16px;border-top:1px solid #505050}
-.home-footer-bottom p{margin:0;color:#a4a4a4;font-size:12px}
-@media(max-width:950px){.quick-routes{grid-template-columns:repeat(3,minmax(0,1fr))}.itinerary-grid{grid-template-columns:1fr}.planner-shell{grid-template-columns:1fr 1fr}}
-@media(max-width:850px){.quick-routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){
- .site-header{height:68px;padding:0 16px}.site-header .logo{font-size:19px}
- .site-header .header-actions{gap:8px}.site-header .nav-dropdown-toggle,.site-header .find-ride-button{height:42px;padding:0 13px;font-size:12px}.site-header .find-ride-button{min-width:0}
- .site-header .nav-dropdown-panel{position:fixed;top:76px;right:12px;left:auto;width:min(270px,calc(100vw - 24px));max-height:calc(100dvh - 92px);overflow-y:auto}
- .hero{min-height:650px;padding:110px 24px 65px}.hero-grid{min-height:440px}.hero-art{left:-24px;right:-24px;top:-110px;bottom:-65px}.hero h1{font-size:clamp(43px,11vw,64px);letter-spacing:-3px}.hero-copy>p{font-size:15px}
- .section{padding:44px 0}.section-head{display:block}.section-head p{margin-top:8px}
- .planner-shell{grid-template-columns:1fr}.budget-panel{position:relative;top:auto}
- .quick-routes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .footer.home-footer{grid-template-columns:1fr;gap:24px;width:calc(100% - 28px);margin:24px auto;padding:26px 22px 20px;border-width:3px;border-radius:22px}
- .home-footer-logo{font-size:27px}.home-footer-icon{width:27px;height:27px}.home-footer-brand p{margin-top:12px;font-size:14px}
- .home-footer-links{gap:20px}.home-footer-column{gap:9px}.home-footer-column h2{font-size:11px}.home-footer-column a{font-size:13px}
- .home-footer-bottom{grid-column:auto;margin-top:0;padding-top:14px}.home-footer-bottom p{font-size:11px}
-}
-@media(max-width:480px){.quick-routes{grid-template-columns:1fr}.route-card{min-height:0}.route-content p{min-height:0}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-
+:root{--ink:#171b18;--muted:#515c53;--line:#dce2d9;--paper:#f5f6f2;--lime:#dfff32;--dark:#202a22;--green:#315d3a;--white:#fff;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-underline-offset:3px}button,input,select,textarea{font:inherit}button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}:focus-visible{outline:3px solid #587a24;outline-offset:3px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(34px,5.6vw,62px);line-height:1.05;letter-spacing:-.045em;max-width:780px}h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.025em}h3{font-size:18px;line-height:1.3}p{max-width:75ch}.wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}.skip{position:absolute;left:12px;top:-100px;z-index:100;background:white;padding:12px}.skip:focus{top:12px}.topbar{background:#191e1a;color:#fff}.topbar .wrap{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:10px}.logo{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-size:21px;font-weight:900;letter-spacing:-.06em;white-space:nowrap}.logo img{width:25px;height:25px;filter:brightness(0) invert(1)}.logo b{color:var(--lime)}.toplinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.toplinks a{color:#f1f4ed;text-decoration:none;font-size:14px;font-weight:650;padding:8px 0}.toplinks a:hover{text-decoration:underline}.toplinks a:last-child{background:var(--lime);color:var(--ink);border-radius:9px;padding:10px 14px}
+.intro{padding:36px 0 26px;display:grid;grid-template-columns:1fr 260px;gap:30px;align-items:end}.crumb{font-size:13px;color:var(--muted);margin-bottom:20px}.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--green);margin-bottom:8px}.intro p{color:var(--muted);margin-bottom:0;font-size:17px}.intro-note{border-left:3px solid #9ab62a;padding:4px 0 4px 16px;color:var(--muted);font-size:14px}.intro-note strong{display:block;color:var(--ink);margin-bottom:4px}.steps{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}.steps .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;align-items:center;padding-block:8px}.steps a{white-space:nowrap;display:flex;align-items:center;gap:7px;padding:10px 12px;color:var(--ink);font-size:14px;text-decoration:none;border-radius:8px;font-weight:650}.steps a:hover,.steps a:focus-visible{background:#e5eadd}.steps span{display:grid;place-items:center;width:23px;height:23px;border:1px solid #cbd4c7;border-radius:50%;font-size:12px;color:var(--green)}
+.section{padding:30px 0;scroll-margin-top:8px}.section+.section{border-top:1px solid var(--line)}.section-head{margin-bottom:18px}.section-head p,.hint,.muted{color:var(--muted)}.section-head p{margin-bottom:0}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:20px;align-items:start}.stack{display:grid;gap:20px;min-width:0}.panel{border:1px solid var(--line);border-radius:var(--radius);background:white;padding:22px;min-width:0;box-shadow:0 2px 8px #182c1710}.panel-head{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap;margin-bottom:14px}.panel-head h2,.panel-head h3{margin:0}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:14px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{min-width:0;display:flex;flex-direction:column;gap:5px}.full{grid-column:1/-1}label,.field-label{font-size:14px;font-weight:700}input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;min-height:46px;border:1px solid #c9d2c6;background:#fff;border-radius:8px;padding:10px 12px;color:var(--ink)}textarea{resize:vertical;min-height:82px}input:invalid{border-color:#9e3d30}.hint{display:block;font-size:13px;line-height:1.45;font-weight:400}fieldset{padding:0;margin:0;border:0;min-width:0}legend{font-weight:700;font-size:14px;margin-bottom:5px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{flex:1;min-width:105px;display:flex;gap:8px;align-items:center;border:1px solid #c9d2c6;border-radius:9px;padding:10px;min-height:46px}.choice:has(input:checked){border-color:#4a7139;background:#eef5e7}input[type=radio],input[type=checkbox]{accent-color:#365f34;width:18px;height:18px;flex-shrink:0;margin:0}.row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:15px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid #c9d2c6;background:#fff;color:var(--ink);padding:10px 15px;border-radius:9px;font-weight:750;font-size:14px;text-decoration:none;line-height:1.25}.btn:hover{background:#edf2e7}.btn.primary{background:var(--lime);border-color:#bdd725;color:#17200e}.btn.primary:hover{background:#cbe92d}.btn.dark{background:var(--dark);color:#fff;border-color:var(--dark)}.btn.dark:hover{background:#344737}.inline-link{font-size:14px;font-weight:700}.notice{padding:12px 14px;background:#eef2e9;border-radius:9px;color:#394b38;font-size:14px;margin-top:15px}.notice.warn{background:#fff0dd;color:#763d10;border:1px solid #e6c49b}.budget{position:sticky;top:78px;background:var(--dark);color:#fff;border-color:var(--dark)}.budget h2{font-size:22px}.budget .muted,.budget .hint{color:#c3cec2}.amount{font-size:clamp(32px,4.2vw,48px);font-weight:850;line-height:1.1;letter-spacing:-.045em;color:var(--lime);overflow-wrap:anywhere;margin:5px 0}.budget dl{margin:20px 0}.budget dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #536156;font-size:14px}.budget dt{color:#e0e8df}.budget dd{margin:0;font-weight:750;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.budget .group-total{font-size:18px;border-bottom:none}.budget .row-actions{display:grid;grid-template-columns:1fr 1fr}.budget .row-actions .primary{grid-column:1/-1}.budget .btn:not(.primary){background:transparent;color:white;border-color:#849184}.budget .btn:not(.primary):hover{background:#38473b}.status{font-size:13px;min-height:20px;margin:9px 0 0;color:#c3cec2}.budget-bar{display:flex;overflow:hidden;height:8px;border-radius:10px;background:#536156;margin:15px 0 3px}.budget-bar span{height:100%}.bar-fuel{background:#dfff32}.bar-stay{background:#9bc1a0}.bar-food{background:#f2b56b}.bar-other{background:#a8b0d8}.bar-buffer{background:#e3e3e3}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:#f0f3ed;border-radius:10px;padding:12px;min-width:0}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:20px;overflow-wrap:anywhere}.day-list{display:grid;gap:12px;margin-top:14px}.day-item{border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.day-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.day-title h3{margin:0}.day-time{font-size:13px;color:var(--green);font-weight:700}.day-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(90px,.55fr);gap:10px}.day-fields .field label{font-size:13px}.day-fields .full{grid-column:1/-1}.rest-label{display:flex;align-items:center;gap:8px;font-weight:500}.check-groups,.guide-grid,.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.check-group{padding:15px;border:1px solid var(--line);border-radius:12px}.check-group h3{margin-bottom:5px}.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;font-size:14px;font-weight:500;border-bottom:1px solid #edf0ea;cursor:pointer}.check-item:last-child{border:0}.check-item input{margin-top:3px}.check-item:has(input:checked) span{color:#4a5b49;text-decoration:line-through}progress{width:100%;height:13px;accent-color:#466b38;margin:6px 0 18px}.progress-label{display:flex;justify-content:space-between;gap:12px;font-weight:750;font-size:14px}.guide-grid article,.routes article{border:1px solid var(--line);border-radius:12px;background:white;padding:18px}.guide-grid p,.routes p{color:var(--muted);font-size:15px;margin:0 0 10px}.routes{grid-template-columns:repeat(3,minmax(0,1fr))}.routes article{display:flex;flex-direction:column;gap:5px}.routes .row-actions{margin-top:auto}.route-type{color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.faq{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:750;min-height:35px}.faq p{margin:7px 0 0;color:var(--muted)}.footer-fallback{padding:24px;text-align:center}.footer-fallback a{margin:0 8px}.no-js{border:1px solid #e6c49b;background:#fff0dd;padding:12px;margin:12px auto}
+@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:12px}.panel{padding:17px}.routes{grid-template-columns:repeat(2,minmax(0,1fr))}.day-fields{grid-template-columns:1fr 1fr}.day-fields .full{grid-column:1/-1}}
+@media(max-width:700px){.wrap{width:calc(100% - 28px)}.intro{grid-template-columns:1fr;gap:15px;padding:25px 0 22px}.intro-note{font-size:13px}.topbar .wrap{gap:5px}.toplinks{gap:12px}.toplinks a{font-size:13px}.toplinks a:last-child{padding:8px 10px}.workspace,.check-groups,.guide-grid,.routes{grid-template-columns:1fr}.budget{position:static;grid-row:2}.section{padding:24px 0}.fields{gap:12px}.steps a{font-size:13px;padding:8px}.panel{padding:15px}.day-item{padding:12px}.stat{padding:9px}.stat strong{font-size:17px}.budget .row-actions{grid-template-columns:1fr 1fr}}
+@media(max-width:370px){.fields,.day-fields{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.toplinks{gap:8px}.toplinks a:last-child{padding:7px}.logo{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.wrap{width:100%}.topbar,.steps,.intro-note,.row-actions,.routes-section,.guides-section,.faq-section,footer,.skip,.no-print{display:none!important}.intro,.section{padding:12px 0}.workspace{display:block}.panel,.day-item,.check-group{box-shadow:none;break-inside:avoid;margin-bottom:8px}.budget{position:static;background:white;color:#111;border:1px solid #aaa}.budget .amount,.budget dt,.budget .hint,.budget .muted,.budget .status{color:#111}.budget-bar{display:none}.budget dl div{border-color:#ccc}.fields{gap:6px}input,select,textarea{border:0!important;padding:2px!important;min-height:24px!important;background:white!important}h1{font-size:30pt}.day-item{padding:8px}.check-item{padding:5px}}
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Plan a Ride That Feels Like Yours","description":"Interactive road trip planner with route ideas, a shared-cost budget calculator, day-by-day outline and travel checklist.","url":"https://hiddenrides.com/how-to-plan-a-road-trip"}
-</script>
-</head>
-<body>
+</head><body><a class="skip" href="#main">Skip to planner</a>
+<header class="topbar"><div class="wrap"><a class="logo" href="/" aria-label="HiddenRides home"><img src="/assets/favicon.svg" alt="" width="25" height="25">HIDDEN<b>RIDES</b></a><nav class="toplinks" aria-label="Main navigation"><a href="/explore-trips">Trip guides</a><a href="/ride-map">Ride map</a><a href="/discover">Find a ride ↗</a></nav></div></header>
+<main id="main">
+<div class="wrap intro"><div><p class="crumb"><a href="/">Home</a> / Road trip planner</p><div class="kicker">Free planning toolkit · India</div><h1>Plan your road trip.</h1><p>Build a realistic route, estimate fuel and trip costs, organise each riding day and check what you need before leaving. For motorcycles and cars.</p></div><aside class="intro-note"><strong>Make it yours.</strong> Start with the sample below or enter your own numbers. Your plan is editable, works without an account and stays in this browser when saved.</aside></div>
+<nav class="steps" aria-label="Planning steps"><div class="wrap"><a href="#trip-planner"><span>1</span> Route &amp; costs</a><a href="#itinerary"><span>2</span> Daily itinerary</a><a href="#checklist"><span>3</span> Checklist</a><a href="#route-inspiration"><span>4</span> Route ideas</a><a href="#guide"><span>5</span> Planning guide</a></div></nav>
+<noscript><p class="wrap no-js">Enable JavaScript for calculations, editable itineraries and saving. The written guide and checklist remain available.</p></noscript>
 <div class="wrap">
-<header class="site-header"><a class="logo" href="/" aria-label="HiddenRides home"><img class="brand-bike" src="/assets/favicon.svg" alt="">HIDDEN<b>RIDES</b></a><div class="header-actions"><div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span class="menu-chevron">⌄</span></button><nav id="site-menu" class="nav-dropdown-panel" aria-label="Main navigation"><a href="/">Home</a><a href="/discover">Find a ride</a><a href="/motorcycle-rides-near-me">Rides near me</a><a href="/best-bike-rides-in-india">Best rides in India</a><a href="/how-to-plan-a-road-trip" aria-current="page">How to plan a road trip</a><a href="/events">Events</a></nav></div><a class="find-ride-button" href="/discover">Find a ride</a></div></header>
-<main>
-<section class="hero">
-<div class="hero-grid">
-<div class="hero-copy"><div class="eyebrow">THE ROAD IS CALLING · START HERE</div><h1>Less scrolling.<br><em>More riding.</em></h1><p>A good ride starts long before the engine does. Pick a route, make the numbers work, shape each day around the journey and leave enough room for the unexpected. Your whole plan, in one place.</p><div class="hero-actions"><a class="btn" href="#trip-planner">Build my ride <span aria-hidden="true">↗</span></a><a class="btn btn-light" href="#route-inspiration">Get inspired</a></div><div class="hero-tags"><span>✦ Budget that adds up</span><span>✦ Day-by-day plan</span><span>✦ Save on this device</span></div></div>
-<div class="hero-art"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=88" alt="A winding road crossing a dramatic mountain landscape" fetchpriority="high"><div class="floating-stamp">MAKE<br>THE<br>DETOUR</div><div class="art-note"><small>THE BEST PART IS THE WAY THERE</small><strong>Take the long way. Make it yours.</strong></div></div>
-</div>
-</section>
-
-<section class="section" id="trip-planner">
-<div class="section-head"><div><div class="section-kicker">01 / Make it yours</div><h2>Build your ride</h2></div><p>Start with a rough idea. Change any number as your plan takes shape. Your estimate updates while you plan.</p></div>
-<div class="planner-shell">
-<div class="panel">
-<div class="panel-top"><h3>The trip basics</h3><span class="step-pill">Your ride · 01</span></div><p class="panel-intro">Where from, where to, and what are you riding?</p>
-<div class="form-grid">
-<div class="field"><label for="origin">STARTING POINT</label><input id="origin" value="Jodhpur" placeholder="e.g. Jodhpur" autocomplete="off"></div>
-<div class="field"><label for="destination">DESTINATION / ROUTE</label><input id="destination" value="Osian" placeholder="Where are you headed?" autocomplete="off"></div>
-<div class="field"><label for="distance">TOTAL DISTANCE (KM)</label><input id="distance" type="number" min="1" max="20000" value="130" inputmode="decimal"><small class="field-help">Include the return trip and local detours.</small></div>
-<div class="field"><label for="days">HOW MANY DAYS?</label><input id="days" type="number" min="1" max="60" value="1" inputmode="numeric"></div>
-<div class="field full"><label>WHAT ARE YOU RIDING?</label><div class="vehicle-row"><label class="choice"><input type="radio" name="vehicle" value="bike" checked> 🏍️ Motorcycle</label><label class="choice"><input type="radio" name="vehicle" value="car"> 🚗 Car</label></div></div>
-<div class="field"><label for="vehicles">NUMBER OF VEHICLES</label><input id="vehicles" type="number" min="1" max="30" value="1" inputmode="numeric"><small class="field-help">For a bike group, enter the number of bikes.</small></div>
-<div class="field"><label for="people">PEOPLE TRAVELLING</label><input id="people" type="number" min="1" max="60" value="2" inputmode="numeric"></div>
-<div class="field"><label for="mileage">AVERAGE MILEAGE (KM/L)</label><input id="mileage" type="number" min="1" max="150" step=".1" value="30" inputmode="decimal"></div>
-<div class="field"><label for="fuel">FUEL PRICE (₹/L)</label><input id="fuel" type="number" min="1" max="500" value="105" inputmode="decimal"></div>
-<div class="field"><label for="stay">STAY / PERSON / NIGHT (₹)</label><input id="stay" type="number" min="0" max="100000" value="1000" inputmode="decimal"></div>
-<div class="field"><label for="food">FOOD / PERSON / DAY (₹)</label><input id="food" type="number" min="0" max="50000" value="500" inputmode="decimal"></div>
-<div class="field"><label for="other">OTHER / PERSON (₹)</label><input id="other" type="number" min="0" max="100000" value="300" inputmode="decimal"><small class="field-help">Parking, activities, small expenses.</small></div>
-<div class="field"><label for="tolls">TOLLS + SHARED COSTS (₹)</label><input id="tolls" type="number" min="0" max="100000" value="0" inputmode="decimal"></div>
-<div class="field"><label for="buffer">EMERGENCY BUFFER</label><select id="buffer"><option value="0.05">5% · Lean</option><option value="0.10" selected>10% · Sensible</option><option value="0.15">15% · Extra breathing room</option><option value="0.20">20% · Remote routes</option></select></div>
-</div>
-</div>
-<aside class="panel budget-panel" aria-live="polite">
-<div class="panel-top"><h3>Your trip, in numbers</h3><span class="step-pill">Live estimate</span></div><p class="panel-intro">A planning estimate, not a booking quote.</p>
-<div class="budget-label">ESTIMATED COST PER PERSON</div><div class="budget-total" id="per-person">₹ 0</div><div class="budget-sub" id="budget-sub">For 2 people · 1 vehicle</div>
-<div class="budget-lines">
-<div class="budget-line"><span>Fuel · shared across people</span><strong id="fuel-cost">₹0</strong></div>
-<div class="budget-line"><span>Accommodation</span><strong id="stay-cost">₹0</strong></div>
-<div class="budget-line"><span>Food</span><strong id="food-cost">₹0</strong></div>
-<div class="budget-line"><span>Tolls + other costs</span><strong id="other-cost">₹0</strong></div>
-<div class="budget-line"><span>Emergency buffer</span><strong id="buffer-cost">₹0</strong></div>
-<div class="budget-line total"><span>Whole group estimate</span><strong id="group-cost">₹0</strong></div>
-</div>
-<p class="budget-foot" id="budget-note">Fuel is calculated for 1 vehicle and split between 2 travellers. Actual costs vary with route, traffic, vehicle load and prices.</p>
-<div class="budget-actions"><button class="btn" type="button" id="copy-plan">Copy my plan ↗</button><button class="btn btn-light" type="button" id="save-plan">Save on this device</button><button class="btn btn-light" type="button" id="print-plan">Print / PDF</button></div>
-</aside>
-</div>
-</section>
-
-<section class="section" id="route-inspiration">
-<div class="section-head"><div><div class="section-kicker">02 / Steal a little inspiration</div><h2>Where could the road take you?</h2></div><p>Load a starter route into your planner. Distances are illustrative placeholders, so check the actual route before you leave.</p></div>
-<div class="quick-routes">
-<article class="route-card"><div class="icon" aria-hidden="true">🏜️</div><div class="route-content"><h3>Jodhpur → Osian</h3><p>Desert scenery, old temples and a satisfying little escape from the city.</p><div class="route-meta"><span>130 km*</span><span>1 day</span><span>Rajasthan</span></div><div class="route-actions"><button type="button" data-route="osian">Use this route ↗</button><a href="/jodhpur">Explore rides</a></div></div></article>
-<article class="route-card"><div class="icon" aria-hidden="true">⛰️</div><div class="route-content"><h3>Jaipur & the Aravallis</h3><p>Heritage, viewpoints and countryside roads. Keep the schedule loose and start early.</p><div class="route-meta"><span>180 km*</span><span>1 day</span><span>Rajasthan</span></div><div class="route-actions"><button type="button" data-route="jaipur">Use this route ↗</button><a href="/jaipur">Explore rides</a></div></div></article>
-<article class="route-card"><div class="icon" aria-hidden="true">🏔️</div><div class="route-content"><h3>Leh–Ladakh circuit</h3><p>High passes and huge horizons. Plan acclimatisation, permits and weather buffers.</p><div class="route-meta"><span>850 km*</span><span>8 days</span><span>Ladakh</span></div><div class="route-actions"><button type="button" data-route="ladakh">Use this route ↗</button><a href="/leh-ladakh-bike-trip">Trip guide</a></div></div></article>
-<article class="route-card"><div class="icon" aria-hidden="true">🏕️</div><div class="route-content"><h3>Spiti Valley</h3><p>Remote villages and changing road conditions. Keep buffer days and verify access.</p><div class="route-meta"><span>700 km*</span><span>8 days</span><span>Himachal</span></div><div class="route-actions"><button type="button" data-route="spiti">Use this route ↗</button><a href="/spiti-valley-bike-trip">Trip guide</a></div></div></article>
-<article class="route-card"><div class="icon" aria-hidden="true">🌲</div><div class="route-content"><h3>Pune & the Western Ghats</h3><p>Hill roads, lakes and monsoon moods. Recheck closures and weather before riding.</p><div class="route-meta"><span>300 km*</span><span>2 days</span><span>Maharashtra</span></div><div class="route-actions"><button type="button" data-route="pune">Use this route ↗</button><a href="/pune">Explore rides</a></div></div></article>
-<article class="route-card"><div class="icon" aria-hidden="true">🌄</div><div class="route-content"><h3>Tawang road trip</h3><p>Slow mountain travel, winding roads and weather that deserves a plan of its own.</p><div class="route-meta"><span>600 km*</span><span>6 days</span><span>Arunachal</span></div><div class="route-actions"><button type="button" data-route="tawang">Use this route ↗</button><a href="/discover">Find more rides</a></div></div></article>
-</div>
-<p class="field-help" style="margin-top:13px">*Illustrative planning distances only, not verified navigation directions. Confirm route distance, road access, permits and local conditions using current sources.</p>
-</section>
-
-<section class="section" id="itinerary">
-<div class="section-head"><div><div class="section-kicker">03 / Give every day a shape</div><h2>Your ride, day by day</h2></div><p>Split the distance into manageable legs. The outline is a starting point, not a promise about road speed or travel time.</p></div>
-<div class="itinerary-grid">
-<div class="panel control-stack"><div class="panel-top"><h3>Set your pace</h3><span class="step-pill">Your rhythm</span></div><p class="panel-intro">A mountain day and a highway day are not the same thing. Pick the rhythm that suits your route.</p>
-<div class="field"><label for="pace">RIDING STYLE</label><select id="pace"><option value="easy">Easy · shorter days, more stops</option><option value="balanced" selected>Balanced · steady progress</option><option value="long">Long · longer distance days</option></select></div>
-<div class="field"><label for="start-time">PREFERRED START</label><select id="start-time"><option>6:00 AM</option><option selected>7:00 AM</option><option>8:00 AM</option><option>9:00 AM</option></select></div>
-<button class="btn" type="button" id="build-itinerary">Refresh my day plan ↗</button>
-<p class="field-help">If your route is remote, mountainous or unfamiliar, reduce the daily distance and add a buffer day.</p></div>
-<div><div class="itinerary-output" aria-live="polite"><div class="itinerary-title-row"><h3 id="itinerary-title">Your road trip outline</h3><span class="live-chip">YOUR PLAN</span></div><div class="day-list" id="day-list"><div class="day-item"><b>DAY 01</b><div><strong>Start with a sensible first leg</strong><p>Your day-by-day outline will appear here.</p></div></div></div></div>
-<div class="map-panel"><div class="map-head"><strong>See your route on a map</strong><a id="map-link" href="https://www.google.com/maps" target="_blank" rel="noopener">Open in Google Maps ↗</a></div><iframe id="route-map" class="route-map" title="Google Maps route preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Jodhpur%20to%20Osian"></iframe></div></div>
-</div>
-</section>
-
-<section class="section" id="checklist">
-<div class="section-head"><div><div class="section-kicker">04 / Before you roll</div><h2>Ready is a feeling. Check it off.</h2></div><p>Tick things off as you go. Your checklist stays saved on this device when local storage is available.</p></div>
-<div class="panel check-panel"><div class="progress-top"><span id="check-progress">0 of 16 ready</span><strong id="check-percent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
-<div class="check-grid">
-<label class="check-item"><input type="checkbox"> Route, daily legs and overnight stops planned</label>
-<label class="check-item"><input type="checkbox"> Weather forecast and road status checked</label>
-<label class="check-item"><input type="checkbox"> Permits, entry rules and opening hours checked</label>
-<label class="check-item"><input type="checkbox"> Fuel, food and rest stops identified</label>
-<label class="check-item"><input type="checkbox"> Accommodation and backup option sorted</label>
-<label class="check-item"><input type="checkbox"> Tyres, brakes, lights and fluids inspected</label>
-<label class="check-item"><input type="checkbox"> Chain, battery and basic tool kit checked</label>
-<label class="check-item"><input type="checkbox"> Licence and vehicle documents packed</label>
-<label class="check-item"><input type="checkbox"> Certified helmet and protective gear ready</label>
-<label class="check-item"><input type="checkbox"> First-aid kit and personal medicines packed</label>
-<label class="check-item"><input type="checkbox"> Water, snacks and weather protection packed</label>
-<label class="check-item"><input type="checkbox"> Phone, charger and power bank charged</label>
-<label class="check-item"><input type="checkbox"> Emergency contacts and roadside help saved</label>
-<label class="check-item"><input type="checkbox"> Trusted person has your rough itinerary</label>
-<label class="check-item"><input type="checkbox"> Emergency money kept separately</label>
-<label class="check-item"><input type="checkbox"> Enough sleep before departure</label>
+<section class="section" id="trip-planner"><div class="section-head"><div class="kicker">Step 01</div><h2>Route &amp; budget</h2><p>Use your mapped distance and real-world mileage. The starting values are examples, not live prices or verified distances.</p></div>
+<div class="workspace"><div class="stack"><div class="panel"><div class="panel-head"><div><h3>Trip details</h3><p>Choose the places, duration and vehicle.</p></div><button class="btn" id="reset-plan" type="button">Reset example</button></div>
+<div class="fields">
+<div class="field"><label for="origin">Starting point</label><input id="origin" type="text" value="Jodhpur" maxlength="120" autocomplete="off" aria-describedby="origin-help"><small class="hint" id="origin-help">Use an exact town or landmark.</small></div>
+<div class="field"><label for="destination">Destination / turnaround</label><input id="destination" type="text" value="Osian" maxlength="120" autocomplete="off" aria-describedby="destination-help"><small class="hint" id="destination-help">For a loop, enter the main turnaround.</small></div>
+<div class="field full"><label for="waypoints">Via stops (optional)</label><input id="waypoints" maxlength="300" placeholder="e.g. Mandore, Mathania" aria-describedby="via-help"><small class="hint" id="via-help">Comma-separated places in travel order. Maps may limit the number of stops.</small></div>
+<fieldset class="full"><legend>Journey type</legend><div class="choices"><label class="choice"><input type="radio" name="journey" value="round" checked> Round trip</label><label class="choice"><input type="radio" name="journey" value="one"> One way</label></div></fieldset>
+<div class="field"><label for="distance">Mapped one-way distance (km)</label><input id="distance" type="number" value="65" min="0" max="100000" step="any" inputmode="decimal" aria-describedby="distance-help"><small class="hint" id="distance-help">For round trips, the planner doubles this distance.</small></div>
+<div class="field"><label for="detour">Extra total distance (km)</label><input id="detour" type="number" value="0" min="0" max="100000" step="any" inputmode="decimal" aria-describedby="detour-help"><small class="hint" id="detour-help">Add local sightseeing or a different return route adjustment. For a longer return, enter the difference. Use one-way mode and your full loop distance for a shorter return.</small></div>
+<div class="field"><label for="days">Trip duration (days)</label><input id="days" type="number" value="1" min="1" max="60" step="1" inputmode="numeric" aria-describedby="days-help"><small class="hint" id="days-help">Includes rest / sightseeing days.</small></div>
+<div class="field"><label for="nights">Paid nights</label><input id="nights" type="number" value="0" min="0" max="60" step="1" inputmode="numeric" aria-describedby="nights-help"><small class="hint" id="nights-help">Change if you stay with friends or camp.</small></div>
+<fieldset class="full"><legend>Vehicle</legend><div class="choices"><label class="choice"><input type="radio" name="vehicle" value="bike" checked> Motorcycle</label><label class="choice"><input type="radio" name="vehicle" value="car"> Car</label></div></fieldset>
+<div class="field"><label for="vehicles">Number of vehicles</label><input id="vehicles" type="number" value="1" min="1" max="30" step="1" inputmode="numeric" aria-describedby="vehicles-help"><small class="hint" id="vehicles-help">Assumes similar mileage for every vehicle.</small></div>
+<div class="field"><label for="people">Travellers</label><input id="people" type="number" value="2" min="1" max="100" step="1" inputmode="numeric" aria-describedby="people-help"><small class="hint" id="people-help">Costs are split equally.</small></div>
+</div><div class="row-actions"><a class="btn dark" id="map-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Jodhpur&amp;destination=Osian&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Check route in Google Maps ↗</a><a class="inline-link" href="/ride-map">Explore HiddenRides map</a></div><p class="hint">Map link opens the outbound route only, in driving mode. For motorcycles, confirm legal access. Check the return separately.</p><div class="notice" id="distance-summary">Sample trip: 130 km total.</div></div>
+<div class="panel"><div class="panel-head"><div><h3>Cost assumptions</h3><p>Use ₹0 for expenses you do not need. Enter group totals where indicated.</p></div></div><div class="fields">
+<div class="field"><label for="mileage">Mileage (km/L)</label><input id="mileage" type="number" value="30" min="0.1" max="200" step="any" inputmode="decimal" aria-describedby="mileage-help"><small class="hint" id="mileage-help">Use loaded, real-world fuel economy.</small></div>
+<div class="field"><label for="fuel">Fuel price (₹/L)</label><input id="fuel" type="number" value="105" min="0" max="1000" step="any" inputmode="decimal" aria-describedby="fuel-help"><small class="hint" id="fuel-help">Replace with your local price.</small></div>
+<div class="field"><label for="stay">Stay per room / night (₹)</label><input id="stay" type="number" value="1000" min="0" max="1000000" step="any" inputmode="decimal" ></div>
+<div class="field"><label for="rooms">Rooms / paid night</label><input id="rooms" type="number" value="1" min="0" max="100" step="1" inputmode="numeric" ></div>
+<div class="field"><label for="food">Food per person / day (₹)</label><input id="food" type="number" value="500" min="0" max="1000000" step="any" inputmode="decimal" ></div>
+<div class="field"><label for="tolls">Tolls & parking · group (₹)</label><input id="tolls" type="number" value="0" min="0" max="1000000" step="any" inputmode="decimal" ></div>
+<div class="field"><label for="other">Activities & permits · per person (₹)</label><input id="other" type="number" value="300" min="0" max="1000000" step="any" inputmode="decimal" ></div>
+<div class="field"><label for="shared">Repairs / other group costs (₹)</label><input id="shared" type="number" value="0" min="0" max="1000000" step="any" inputmode="decimal" ></div>
+<div class="field full"><label for="buffer">Contingency (% of subtotal)</label><input id="buffer" type="number" min="0" max="100" step="any" value="10" inputmode="decimal"><small class="hint">A reserve, not a guarantee that all emergencies are covered.</small></div></div>
 </div></div>
-</section>
-
-<section class="section" id="ride-smarter">
-<div class="section-head"><div><div class="section-kicker">05 / A little road wisdom</div><h2>Small decisions. Better journeys.</h2></div><p>The plan should make the ride easier, not turn it into a race against a spreadsheet.</p></div>
-<div class="tip-grid">
-<article class="tip-card"><div class="tip-num">01</div><h3>Plan by hours, not ego</h3><p>Traffic, breaks, weather and road quality matter more than a big kilometre target. Leave daylight for unfamiliar stretches.</p></article>
-<article class="tip-card"><div class="tip-num">02</div><h3>Keep a real buffer</h3><p>Set aside money for repairs, delays and unexpected stays. Your planned budget is not your emergency fund.</p></article>
-<article class="tip-card"><div class="tip-num">03</div><h3>Check the road twice</h3><p>Verify closures, weather, permits and local access shortly before departure, especially on mountain and monsoon routes.</p></article>
-<article class="tip-card"><div class="tip-num">04</div><h3>Let the route breathe</h3><p>Leave room for food stops, viewpoints and rest. If you are tired, stop. No destination is worth a rushed ride.</p></article>
-</div>
-</section>
-
-<section class="section" id="faq">
-<div class="section-head"><div><div class="section-kicker">06 / Quick answers</div><h2>Before you ask the group chat</h2></div><p>A few practical answers to the questions that come up on almost every trip.</p></div>
-<div class="faq-list">
-<details class="faq"><summary>How do I calculate fuel cost for a group ride?</summary><p>Divide the total distance by your vehicle's real-world mileage, then multiply by the current fuel price and the number of vehicles. The planner splits that fuel total between the people travelling. For a car, use one vehicle; for a motorcycle group, enter the number of bikes.</p></details>
-<details class="faq"><summary>How many kilometres should I ride in a day?</summary><p>There is no universal safe number. Road type, weather, traffic, daylight, terrain, experience and fatigue all matter. Plan by realistic riding hours, include breaks and shorten the day on unfamiliar or mountainous roads.</p></details>
-<details class="faq"><summary>What should I include in a road trip budget?</summary><p>Include fuel, accommodation, food, tolls, parking, permits, activities and a contingency buffer. Add vehicle-specific costs such as maintenance or a repair allowance where relevant.</p></details>
-<details class="faq"><summary>Does this planner show live route distance or fuel prices?</summary><p>No. You enter the distance, mileage and fuel price. The route templates are illustrative starting points, and the map link opens Google Maps for route checking. Verify current road conditions, prices, permits and access before travelling.</p></details>
-<details class="faq"><summary>Where is my trip saved?</summary><p>Choose “Save on this device” to store the trip details and checklist in this browser on this device. It is not an online account or cloud backup. Use “Copy my plan” or “Print / PDF” if you want a portable copy.</p></details>
-</div>
-</section>
-<section class="section"><div class="last-call"><div><h2>The plan ends. The stories don't.</h2><p>Find a road worth taking, make a plan that leaves room for the unexpected, and look after the people riding with you.</p></div><a class="btn" href="/discover">Find your next ride ↗</a></div></section>
-</main>
-<footer class="footer home-footer" aria-label="HiddenRides footer">
-<div class="home-footer-brand"><a class="home-footer-logo" href="/" aria-label="HiddenRides home"><img class="home-footer-icon" src="/assets/favicon.svg" alt="">HIDDEN<span>RIDES</span></a><p>Discover roads worth getting lost on. Find the places, people and journeys that make every ride memorable.</p></div>
-<div class="home-footer-links"><div class="home-footer-column"><h2>Explore</h2><a href="/">Home</a><a href="/discover">Find a ride</a><a href="/events">Events</a><a href="/motorcycle-rides-near-me">Rides near me</a></div><div class="home-footer-column"><h2>HiddenRides</h2><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a></div></div>
-<div class="home-footer-bottom"><p>© 2026 HiddenRides. All rights reserved.</p><p>Event details can change. Confirm with organisers before travelling.</p></div></footer>
-</div>
-<script>
+<aside class="panel budget" aria-label="Live trip budget"><div class="kicker" style="color:#dfff32">Live estimate · INR</div><h2>Trip budget</h2><p class="muted" style="margin-bottom:0">Estimated per traveller</p><div class="amount" id="per-person">₹1,130</div><p class="hint" id="budget-sub">Sample only</p><div class="budget-bar" aria-hidden="true"><span class="bar-fuel"></span><span class="bar-stay"></span><span class="bar-food"></span><span class="bar-other"></span><span class="bar-buffer"></span></div><dl>
+<div><dt>Fuel (all vehicles)</dt><dd id="fuel-cost">—</dd></div><div><dt>Accommodation</dt><dd id="stay-cost">—</dd></div><div><dt>Food</dt><dd id="food-cost">—</dd></div><div><dt>Tolls, permits &amp; other</dt><dd id="other-cost">—</dd></div><div><dt>Contingency</dt><dd id="buffer-cost">—</dd></div><div class="group-total"><dt>Group total</dt><dd id="group-cost">—</dd></div></dl><p class="hint" id="budget-note">Estimates exclude expenses not entered.</p><div class="row-actions"><a class="btn primary" href="#itinerary">Continue to itinerary ↓</a><button class="btn" id="save-plan" type="button">Save plan</button><button class="btn" id="copy-plan" type="button">Copy plan</button><button class="btn" id="download-plan" type="button">Download text</button><button class="btn" id="print-plan" type="button">Print / PDF</button></div><p class="status" id="save-status" role="status">Changes are saved on this device when available.</p><p class="hint">No account or cloud backup. Download a copy before clearing browser data.</p></aside></div></section>
+<section class="section" id="itinerary"><div class="section-head"><div class="kicker">Step 02</div><h2>Build a day-by-day itinerary</h2><p>Enter actual stops and distance for each leg. The equal split is only a starting point, not a recommended daily distance.</p></div><div class="panel"><div class="fields">
+<div class="field"><label for="speed">Assumed moving average (km/h)</label><input id="speed" type="number" value="40" min="1" max="120" step="any" inputmode="decimal" aria-describedby="speed-help"><small class="hint" id="speed-help">Not a target speed. Use a realistic estimate for terrain and traffic.</small></div>
+<div class="field"><label for="breaks">Break / sightseeing time (hours per travel day)</label><input id="breaks" type="number" value="1.5" min="0" max="24" step="any" inputmode="decimal" ></div>
+<div class="field"><label for="start-time">Typical departure time</label><input id="start-time" type="time" value="07:00"  ></div>
+<div class="field"><label for="max-hours">Personal day-length limit (hours)</label><input id="max-hours" type="number" value="8" min="1" max="24" step="any" inputmode="decimal" aria-describedby="max-hours-help"><small class="hint" id="max-hours-help">Planning preference, not a safe-driving guarantee.</small></div>
+</div><div class="row-actions"><button class="btn" type="button" id="build-itinerary">Redistribute kilometres</button><a class="inline-link" href="#trip-planner">Change trip duration</a></div><div class="stats"><div class="stat"><span>Trip distance</span><strong id="target-km">130 km</strong></div><div class="stat"><span>Assigned to days</span><strong id="assigned-km">—</strong></div><div class="stat"><span>Total scheduled time</span><strong id="total-hours">—</strong></div></div><div class="notice" id="itinerary-status" role="status">Edit the suggested legs to match your mapped route.</div><div id="day-list" class="day-list"></div><p class="hint" style="margin-top:14px">Time = distance ÷ assumed moving average + breaks. It excludes unexpected delays and does not account for road closures, daylight or altitude. Rest days are not timed.</p></div></section>
+<section class="section" id="checklist"><div class="section-head"><div class="kicker">Step 03</div><h2>Pre-departure checklist</h2><p>Tick items as you confirm them, or when you have determined they are not applicable to your trip.</p></div><div class="panel"><div class="progress-label"><span id="check-progress">0 of 16 ready</span><span id="check-percent">0%</span></div><progress id="progress-bar" max="16" value="0" aria-label="Checklist progress"></progress><div class="check-groups"><div class="check-group"><h3>Route & bookings</h3><label class="check-item"><input type="checkbox" id="check-route"><span>Confirm actual route, return leg and overnight stops</span></label><label class="check-item"><input type="checkbox" id="check-weather"><span>Check weather, closures and legal vehicle access</span></label><label class="check-item"><input type="checkbox" id="check-permits"><span>Verify permits, entry timings and parking</span></label><label class="check-item"><input type="checkbox" id="check-fuelstops"><span>Mark fuel, food, toilets and safe rest stops</span></label><label class="check-item"><input type="checkbox" id="check-stay"><span>Confirm accommodation and cancellation options</span></label></div><div class="check-group"><h3>Vehicle & documents</h3><label class="check-item"><input type="checkbox" id="check-tyres"><span>Inspect tyres, pressure, spare or puncture kit</span></label><label class="check-item"><input type="checkbox" id="check-brakes"><span>Check brakes, lights, fluids and battery</span></label><label class="check-item"><input type="checkbox" id="check-tools"><span>Check motorcycle chain if applicable; pack tools</span></label><label class="check-item"><input type="checkbox" id="check-docs"><span>Carry licence, RC, insurance and PUC if applicable</span></label><label class="check-item"><input type="checkbox" id="check-gear"><span>Pack certified helmet / protective gear or check seat belts</span></label></div><div class="check-group"><h3>Packing & personal safety</h3><label class="check-item"><input type="checkbox" id="check-medical"><span>Pack first aid and personal medicines</span></label><label class="check-item"><input type="checkbox" id="check-water"><span>Pack water, snacks and weather protection</span></label><label class="check-item"><input type="checkbox" id="check-phone"><span>Download offline maps; charge phone and power bank</span></label><label class="check-item"><input type="checkbox" id="check-contacts"><span>Share route and check-in times; save emergency contacts</span></label><label class="check-item"><input type="checkbox" id="check-rest"><span>Get adequate sleep; agree on breaks and a stop rule</span></label><label class="check-item"><input type="checkbox" id="check-cash"><span>Carry backup payment, cash and relevant documents</span></label></div></div><div class="row-actions"><button class="btn" id="reset-checks" type="button">Clear checklist</button><a class="inline-link" href="#trip-planner">Back to budget &amp; export</a></div></div></section>
+<section class="section routes-section" id="route-inspiration"><div class="section-head"><div class="kicker">Step 04</div><h2>Pick a starting idea</h2><p>These examples load illustrative distances and durations, not verified routes. Confirm actual kilometres, access and the return journey.</p></div><div class="routes">
+<article><div class="route-type">Desert day trip</div><h3>Jodhpur → Osian</h3><p>Temples and desert roads. Sample 130 km return, 1 day.</p><div class="row-actions"><button class="btn" type="button" data-route="osian">Load example</button><a class="inline-link" href="/rides/osian">Read guide ↗</a></div></article><article><div class="route-type">Heritage day trip</div><h3>Jaipur → Samode</h3><p>A countryside and heritage escape. Sample 90 km return, 1 day.</p><div class="row-actions"><button class="btn" type="button" data-route="samode">Load example</button><a class="inline-link" href="/rides/samode">Read guide ↗</a></div></article><article><div class="route-type">Hill weekend</div><h3>Pune → Mulshi</h3><p>Lakes and hill roads. Sample 150 km return, 2 days.</p><div class="row-actions"><button class="btn" type="button" data-route="mulshi">Load example</button><a class="inline-link" href="/rides/mulshi">Read guide ↗</a></div></article><article><div class="route-type">Coastal trip</div><h3>Mumbai → Goa</h3><p>A multi-day drive or ride. Sample 600 km one way, 3 days.</p><div class="row-actions"><button class="btn" type="button" data-route="goa">Load example</button><a class="inline-link" href="/mumbai-goa-bike-trip">Read guide ↗</a></div></article><article><div class="route-type">High altitude</div><h3>Leh → Nubra Valley</h3><p>Allow time to acclimatise and check permits. Sample 320 km return, 4 days.</p><div class="row-actions"><button class="btn" type="button" data-route="nubra">Load example</button><a class="inline-link" href="/rides/nubra-valley">Read guide ↗</a></div></article><article><div class="route-type">Mountain journey</div><h3>Shimla → Kaza</h3><p>Remote roads and unpredictable weather. Sample 450 km one way, 4 days.</p><div class="row-actions"><button class="btn" type="button" data-route="spiti">Load example</button><a class="inline-link" href="/spiti-valley-bike-trip">Read guide ↗</a></div></article></div><p class="hint" style="margin-top:12px">Loading an example replaces route and daily legs, not your personal cost assumptions or checklist. Choose the vehicle and verify all inputs again.</p></section>
+<section class="section guides-section" id="guide"><div class="section-head"><div class="kicker">Step 05 · Practical guide</div><h2>How to plan a road trip that works</h2><p>A useful plan is more than a destination and an optimistic arrival time.</p></div><div class="guide-grid">
+<article><h3>1. Map the complete route</h3><p>Start with your outbound and return routes, then add side trips. Check each road is legally accessible to your vehicle. Mark fuel stations, food stops, accommodation and alternative roads before you leave.</p><p>Example: 65 km each way + 20 km of sightseeing = 150 km total, not 65 km.</p></article>
+<article><h3>2. Budget with real numbers</h3><p>Fuel = total km ÷ km per litre × fuel price × number of vehicles. Add rooms × nights × room rate, food × people × days, tolls, parking and other costs. Apply a contingency to the subtotal.</p><p>Example: 300 km ÷ 30 km/L × ₹105 = ₹1,050 for one bike.</p></article>
+<article><h3>3. Plan time, not just kilometres</h3><p>At an assumed moving average of 40 km/h, 200 km means five hours moving, plus breaks. Mountain roads and dense traffic can take longer. Shorten the day if visibility, fatigue, heat or weather becomes a concern.</p><p>Plan to stop rather than chase a deadline. Share driving only with licensed, rested drivers.</p></article>
+<article><h3>4. Keep a realistic reserve</h3><p>Choose a budget buffer and keep a backup day or alternate stay for remote routes. Carry water, backup payment and an offline map. Never assume a petrol station or hotel will be open just because it appears on a map.</p><p>For two people, two rooms are not automatically necessary: choose the actual occupancy and room count.</p></article>
+<article><h3>5. Adapt to the terrain</h3><p>For deserts, check heat, water and fuel gaps. During monsoon travel, check closures and avoid flooded or unstable roads. For high altitude, allow acclimatisation; do not continue ascending if symptoms develop, and seek medical help for severe symptoms.</p><p>Check local administration and road authorities for current access and permit rules.</p></article>
+<article><h3>6. Confirm conditions before departure</h3><p>Use <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer">IMD</a> for weather, <a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer">Parivahan</a> for vehicle-document services and the relevant road authority for closures and tolls. In India, save <a href="https://112.gov.in/" target="_blank" rel="noopener noreferrer">112</a> for emergencies; arrange roadside assistance separately.</p><p>Tell someone your route and expected check-in time. Verify all details again close to departure.</p></article>
+</div></section>
+<section class="section faq-section" id="faq"><div class="section-head"><h2>Frequently asked questions</h2></div><details class="faq"><summary>Does this use live route distances or fuel prices?</summary><p>No. You enter your own figures after checking maps and current fuel prices. The calculator works locally in your browser; Google Maps opens separately.</p></details><details class="faq"><summary>How should I plan a circular trip or an uneven return route?</summary><p>Select one way and enter the full loop distance if the two legs differ substantially; add individual days manually. For a simple out-and-back, select round trip and enter the outbound distance plus any extra kilometres.</p></details><details class="faq"><summary>How do I budget for a group with different vehicles?</summary><p>This tool assumes similar mileage for each vehicle and an equal split. For mixed vehicles, calculate fuel separately for each vehicle and combine those totals manually. Agree with the group on who pays what before leaving.</p></details><details class="faq"><summary>Can I save, share or print my trip?</summary><p>Yes. Save to this browser, copy the text summary, download a text file or use your browser's Print / Save as PDF option. Exports include daily stops and checklist status, not only the budget.</p></details><details class="faq"><summary>Is the suggested driving time guaranteed?</summary><p>No. It is a simple estimate based on the speed and breaks you enter, not live traffic or navigation. Review each leg in your mapping app and allow additional time for conditions.</p></details><div class="row-actions"><a class="btn dark" href="/discover">Explore more rides ↗</a><a class="btn" href="#trip-planner">Back to planner ↑</a></div></section>
+</div></main>
+<footer class="footer-fallback" aria-label="HiddenRides footer"><a href="/">HiddenRides</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer><script>
 (()=>{
 "use strict";
 const $=id=>document.getElementById(id);
-const fieldIds=["origin","destination","distance","days","vehicles","people","mileage","fuel","stay","food","other","tolls","buffer","pace","start-time"];
-const num=id=>Math.max(0,Number($(id).value)||0);
-const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
-const money=n=>"₹"+Math.round(Number.isFinite(n)?n:0).toLocaleString("en-IN");
-const storageKey="hiddenrides-ride-planner-v2";
-const boxes=[...document.querySelectorAll(".check-item input")];
-const vehicle=()=>document.querySelector('input[name="vehicle"]:checked')?.value||"bike";
-function calculate(){
- const distance=num("distance"),days=clamp(Math.round(num("days")||1),1,60),vehicles=clamp(Math.round(num("vehicles")||1),1,30),people=clamp(Math.round(num("people")||1),1,60);
- const mileage=Math.max(1,num("mileage")),fuelPrice=num("fuel");
- const fuelTotal=(distance/mileage)*fuelPrice*vehicles;
- const stayTotal=num("stay")*Math.max(0,days-1)*people;
- const foodTotal=num("food")*days*people;
- const otherTotal=(num("other")*people)+num("tolls");
- const base=fuelTotal+stayTotal+foodTotal+otherTotal;
- const buffer=base*num("buffer");
- const groupTotal=base+buffer,perPerson=groupTotal/people;
- $("per-person").textContent=money(perPerson);
- $("fuel-cost").textContent=money(fuelTotal/people);
- $("stay-cost").textContent=money(stayTotal/people);
- $("food-cost").textContent=money(foodTotal/people);
- $("other-cost").textContent=money(otherTotal/people);
- $("buffer-cost").textContent=money(buffer/people);
- $("group-cost").textContent=money(groupTotal);
- $("budget-sub").textContent="For "+people+" "+(people===1?"person":"people")+" · "+vehicles+" "+(vehicle()==="bike"?(vehicles===1?"bike":"bikes"):(vehicles===1?"car":"cars"));
- $("budget-note").textContent="Fuel estimate covers "+vehicles+" "+(vehicle()==="bike"?"bike(s)":"car(s)")+", split across "+people+" traveller(s). Accommodation assumes "+Math.max(0,days-1)+" night(s). Estimates exclude anything you have not entered.";
- return {distance,days,vehicles,people,fuelTotal,stayTotal,foodTotal,otherTotal,buffer,groupTotal,perPerson};
+const ids=["origin","destination","waypoints","distance","detour","days","nights","vehicles","people","mileage","fuel","stay","rooms","food","tolls","other","shared","buffer","speed","breaks","start-time","max-hours"];
+const checks=[...document.querySelectorAll(".check-item input")];
+const key="hiddenrides-road-trip-v3";
+const defaults=Object.fromEntries(ids.map(id=>[id,$(id).value]));
+const choice=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+const selectChoice=(name,value)=>{const option=[...document.querySelectorAll('input[name="'+name+'"]')].find(el=>el.value===value);if(option)option.checked=true;};
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const number=id=>{const el=$(id),v=Number(el.value);return clamp(Number.isFinite(v)?v:0,el.min===""?0:Number(el.min),el.max===""?Number.MAX_SAFE_INTEGER:Number(el.max));};
+const integer=id=>Math.round(number(id));
+const round1=x=>Math.round(x*10)/10;
+const km=x=>new Intl.NumberFormat("en-IN",{maximumFractionDigits:1}).format(x)+" km";
+const money=x=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(x);
+const duration=x=>{const m=Math.round(x*60);return Math.floor(m/60)+"h "+String(m%60).padStart(2,"0")+"m";};
+const place=id=>$(id).value.trim();
+const status=msg=>{$("save-status").textContent=msg;};
+let legs=[],saveTimer,previousDays=integer("days");
+function calculate(v){
+ const distance=round1(v.distance*(v.round?2:1)+v.detour);
+ const litres=distance/v.mileage*v.vehicles;
+ const fuel=litres*v.fuel,stay=v.stay*v.rooms*v.nights,food=v.food*v.people*v.days,other=v.tolls+v.other*v.people+v.shared;
+ const subtotal=fuel+stay+food+other,buffer=subtotal*v.buffer/100,total=subtotal+buffer;
+ return {distance,litres,fuel,stay,food,other,buffer,total,per:total/v.people};
 }
-function routeUrl(){
- const origin=$("origin").value.trim(),destination=$("destination").value.trim();
- const params=new URLSearchParams({api:"1",origin,destination});
- const url="https://www.google.com/maps/dir/?"+params.toString();
- $("map-link").href=url;
- $("route-map").src="https://www.google.com/maps?output=embed&q="+encodeURIComponent(origin+" to "+destination);
+function model(){return {round:choice("journey")==="round",distance:number("distance"),detour:number("detour"),days:integer("days"),nights:integer("nights"),vehicles:integer("vehicles"),people:integer("people"),mileage:number("mileage"),fuel:number("fuel"),stay:number("stay"),rooms:integer("rooms"),food:number("food"),tolls:number("tolls"),other:number("other"),shared:number("shared"),buffer:number("buffer")};}
+function budget(){
+ const v=model(),p=calculate(v),invalid=ids.filter(id=>$(id).type==="number"&&($(id).value===""||!$(id).validity.valid));
+ const amounts={"per-person":p.per,"group-cost":p.total,"fuel-cost":p.fuel,"stay-cost":p.stay,"food-cost":p.food,"other-cost":p.other,"buffer-cost":p.buffer};
+ Object.entries(amounts).forEach(([id,value])=>$(id).textContent=invalid.length?"—":money(value));
+ $("budget-sub").textContent=v.people+" traveller(s) · "+v.vehicles+" "+(choice("vehicle")==="bike"?"motorcycle(s)":"car(s)")+" · "+v.days+" day(s)";
+ $("budget-note").textContent=invalid.length?"Correct the missing or invalid numeric fields to calculate a budget.":round1(p.litres)+" L estimated across all vehicles · "+v.rooms+" room(s) × "+v.nights+" paid night(s). All breakdown amounts are group totals.";
+ const bar=$("trip-planner").querySelectorAll(".budget-bar span");[p.fuel,p.stay,p.food,p.other,p.buffer].forEach((value,i)=>bar[i].style.width=invalid.length||!p.total?"0%":value/p.total*100+"%");
+ const warning=v.nights>v.days?" Paid nights exceed trip duration; double-check your dates.":v.nights>0&&v.rooms===0?" No paid rooms entered; confirm you intend to spend ₹0 on accommodation.":"";
+ $("distance-summary").textContent=(invalid.length?"Check numeric fields. ":"Total planned distance: "+km(p.distance)+". ")+(v.round?"Outbound × 2 + extras.":"Entered distance + extras.")+warning;
+ $("distance-summary").classList.toggle("warn",!!warning||invalid.length>0);
+ const url=new URL("https://www.google.com/maps/dir/");url.searchParams.set("api","1");url.searchParams.set("travelmode","driving");if(place("origin"))url.searchParams.set("origin",place("origin"));if(place("destination"))url.searchParams.set("destination",place("destination"));const via=place("waypoints").split(",").map(x=>x.trim()).filter(Boolean);if(via.length)url.searchParams.set("waypoints",via.slice(0,9).join("|"));$("map-link").href=url.toString();
+ return {v,p,invalid};
 }
-function buildItinerary(){
- const p=calculate(),origin=$("origin").value.trim()||"Your start",destination=$("destination").value.trim()||"your destination";
- const pace=$("pace").value,start=$("start-time").value;
- const average=p.distance/p.days;
- const paceNote=pace==="easy"?"Keep this leg relaxed and add longer breaks.":pace==="long"?"Longer riding day selected; only continue if road, weather and rider condition allow.":"Keep a steady pace with planned fuel and rest stops.";
+function defaultLeg(i,n){const start=place("origin"),end=place("destination"),round=choice("journey")==="round";return {from:i===0?start:"",to:i===n-1?(round?start:end):"",km:0,rest:false,notes:n===1&&round&&end?"Via "+end:""};}
+function syncLegs(){
+ const n=integer("days");
+ const previous=legs.length;
+ if(n<previous)legs=legs.slice(0,n);
+ while(legs.length<n)legs.push(defaultLeg(legs.length,n));
+}
+function distribute(){
+ const total=Math.round(calculate(model()).distance*10);
+ const active=legs.filter(l=>!l.rest);
+ const base=active.length?Math.floor(total/active.length):0,remainder=active.length?total%active.length:0;
+ let i=0;legs.forEach(l=>{l.km=l.rest?0:(base+(i++<remainder?1:0))/10;});
+}
+function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+function renderLegs(){
  const list=$("day-list");list.replaceChildren();
- $("itinerary-title").textContent=p.days+"-day ride · "+origin+" to "+destination;
- for(let i=1;i<=p.days;i++){
-  const day=document.createElement("div");day.className="day-item";
-  const label=document.createElement("b");label.textContent="DAY "+String(i).padStart(2,"0");
-  const body=document.createElement("div"),heading=document.createElement("strong"),note=document.createElement("p");
-  heading.textContent=i===1?"Roll out from "+origin:i===p.days?"Reach "+destination+" / return leg":"Ride towards "+destination;
-  const km=Math.round(average);
-  note.textContent="Planning allowance: about "+km+" km. "+paceNote+" Start around "+start+". Add fuel, food and rest breaks; choose an overnight stop after checking actual road time.";
-  body.append(heading,note);day.append(label,body);list.append(day);
- }
- routeUrl();
+ legs.forEach((leg,i)=>{
+  const article=make("article","day-item"),head=make("div","day-title"),title=make("h3","","Day "+(i+1)),time=make("span","day-time");time.id="leg-time-"+i;head.append(title,time);
+  const fields=make("div","day-fields");
+  [["from","From","text"],["to","To / overnight stop","text"],["km","Distance (km)","number"],["notes","Stops, bookings or notes","textarea"]].forEach(([k,label,type])=>{
+   const field=make("div","field"+(k==="notes"?" full":"")),lab=make("label","",label),input=make(type==="textarea"?"textarea":"input");input.id="leg-"+i+"-"+k;lab.htmlFor=input.id;
+   if(type!=="textarea")input.type=type;
+   if(k==="km"){input.min="0";input.max="200000";input.step="any";input.inputMode="decimal";input.disabled=leg.rest;}else{input.maxLength=k==="notes"?800:120;input.placeholder=k==="notes"?"Fuel stops, hotel, attractions, timing…":"Enter place";}
+   input.value=leg[k];input.addEventListener("input",()=>{leg[k]=k==="km"?clamp(Number(input.value)||0,0,200000):input.value;updateItinerary();scheduleSave();});input.addEventListener("change",()=>{if(k==="km")input.value=leg.km;});field.append(lab,input);fields.append(field);
+  });
+  const rest=make("label","rest-label"),check=make("input");check.type="checkbox";check.checked=leg.rest;rest.append(check,document.createTextNode("Rest day / no driving"));check.addEventListener("change",()=>{leg.rest=check.checked;if(leg.rest)leg.km=0;const field=$("leg-"+i+"-km");field.disabled=leg.rest;field.value=leg.km;updateItinerary();scheduleSave();});article.append(head,fields,rest);list.append(article);
+ });
 }
-const presets={
- osian:{origin:"Jodhpur",destination:"Osian",distance:130,days:1,vehicles:1,people:2},
- jaipur:{origin:"Jaipur",destination:"Aravalli day ride",distance:180,days:1,vehicles:1,people:2},
- ladakh:{origin:"Leh",destination:"Leh–Ladakh circuit",distance:850,days:8,vehicles:1,people:2},
- spiti:{origin:"Shimla",destination:"Spiti Valley circuit",distance:700,days:8,vehicles:1,people:2},
- pune:{origin:"Pune",destination:"Western Ghats weekend",distance:300,days:2,vehicles:1,people:2},
- tawang:{origin:"Guwahati",destination:"Tawang road trip",distance:600,days:6,vehicles:1,people:2}
-};
-document.querySelectorAll("[data-route]").forEach(button=>button.addEventListener("click",()=>{
- const preset=presets[button.dataset.route];if(!preset)return;
- Object.entries(preset).forEach(([key,value])=>$(key).value=value);
- calculate();buildItinerary();$("trip-planner").scrollIntoView({behavior:"smooth"});
-}));
-fieldIds.filter(id=>$(id)).forEach(id=>$(id).addEventListener("input",()=>{calculate();if(["origin","destination","distance","days"].includes(id))buildItinerary();}));
-document.querySelectorAll('input[name="vehicle"]').forEach(el=>el.addEventListener("change",calculate));
-$("build-itinerary").addEventListener("click",buildItinerary);
-function summary(){
- const p=calculate();
- return ["HIDDENRIDES · MY RIDE PLAN","From: "+$("origin").value,"To: "+$("destination").value,"Vehicle: "+(vehicle()==="bike"?"Motorcycle":"Car")+" · "+p.vehicles+" vehicle(s)","Distance: "+p.distance+" km","Duration: "+p.days+" day(s)","Travellers: "+p.people,"Estimated total: "+money(p.groupTotal),"Estimated per person: "+money(p.perPerson),"Fuel: "+money(p.fuelTotal)+" · Stay: "+money(p.stayTotal)+" · Food: "+money(p.foodTotal),"Buffer included: "+money(p.buffer),"Check road conditions, permits and weather before departure."].join("\n");
+function updateItinerary(){
+ const p=calculate(model()),speed=number("speed"),breaks=number("breaks"),max=number("max-hours"),assigned=round1(legs.reduce((sum,l)=>sum+(l.rest?0:l.km),0)),diff=round1(p.distance-assigned);
+ let hours=0,over=0;
+ legs.forEach((leg,i)=>{const h=leg.rest?0:leg.km/speed+breaks;hours+=h;if(h>max)over++;const el=$("leg-time-"+i);if(el)el.textContent=leg.rest?"Rest day":duration(h)+(h>max?" · above your limit":"")+(leg.km===0?" · no distance entered":"");});
+ $("target-km").textContent=km(p.distance);$("assigned-km").textContent=km(assigned);$("total-hours").textContent=duration(hours);
+ const missing=legs.filter(l=>!l.rest&&(!l.from.trim()||!l.to.trim())).length;
+ const routeMessage=diff>0?km(diff)+" still unassigned.":diff<0?km(-diff)+" over your trip distance.":"Daily distances match your trip total.";
+ $("itinerary-status").textContent=routeMessage+(over?" "+over+" day(s) exceed your personal time limit.":"")+(missing?" "+missing+" travel day(s) need start/end stops.":"")+" Typical departure: "+($("start-time").value||"not set")+".";
+ $("itinerary-status").classList.toggle("warn",diff!==0||over>0||missing>0);
 }
-$("copy-plan").addEventListener("click",async()=>{
- const text=summary();
- try{await navigator.clipboard.writeText(text);$("copy-plan").textContent="Copied ✓";setTimeout(()=>$("copy-plan").textContent="Copy my plan ↗",1800);}
- catch(e){window.prompt("Copy your ride plan:",text);}
-});
-function readSaved(){try{return JSON.parse(localStorage.getItem(storageKey)||"{}");}catch(e){return {};}}
-function saveLocal(showFeedback=true){
+function updateChecks(){const done=checks.filter(c=>c.checked).length;$("check-progress").textContent=done+" of "+checks.length+" ready";$("check-percent").textContent=Math.round(done/checks.length*100)+"%";$("progress-bar").max=checks.length;$("progress-bar").value=done;}
+function persist(show=false){
+ clearTimeout(saveTimer);
+ try{localStorage.setItem(key,JSON.stringify({fields:Object.fromEntries(ids.map(id=>[id,$(id).value])),journey:choice("journey"),vehicle:choice("vehicle"),legs,checks:checks.filter(c=>c.checked).map(c=>c.id)}));status(show?"Plan saved on this device.":"Saved on this device.");return true;}catch{status("Browser storage unavailable. Copy or download your plan instead.");return false;}
+}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>persist(),350);}
+function read(){
  try{
-  const data={fields:{},vehicle:vehicle(),checks:boxes.map(b=>b.checked)};
-  fieldIds.forEach(id=>{if($(id))data.fields[id]=$(id).value;});
-  localStorage.setItem(storageKey,JSON.stringify(data));
-  if(showFeedback){$("save-plan").textContent="Saved ✓";setTimeout(()=>$("save-plan").textContent="Save on this device",1800);}
-  return true;
- }catch(e){if(showFeedback)$("save-plan").textContent="Save unavailable";return false;}
+  const data=JSON.parse(localStorage.getItem(key)||"null");
+  if(!data||!data.fields)return false;
+  ids.forEach(id=>{if(typeof data.fields[id]==="string")$(id).value=data.fields[id];});
+  selectChoice("journey",data.journey);selectChoice("vehicle",data.vehicle);
+  if(Array.isArray(data.legs))legs=data.legs.slice(0,60).map(l=>({from:String(l.from||"").slice(0,120),to:String(l.to||"").slice(0,120),km:l.rest?0:clamp(Number(l.km)||0,0,200000),rest:!!l.rest,notes:String(l.notes||"").slice(0,800)}));
+  if(Array.isArray(data.checks))checks.forEach(c=>c.checked=data.checks.includes(c.id));return true;
+ }catch{return false;}
 }
-const saved=readSaved();
-if(saved.fields){fieldIds.forEach(id=>{if($(id)&&saved.fields[id]!==undefined)$(id).value=saved.fields[id];});}
-if(saved.vehicle){const radio=document.querySelector('input[name="vehicle"][value="'+saved.vehicle+'"]');if(radio)radio.checked=true;}
-if(Array.isArray(saved.checks))boxes.forEach((box,i)=>box.checked=!!saved.checks[i]);
-function updateProgress(){
- const done=boxes.filter(box=>box.checked).length,total=boxes.length,percent=Math.round(done/total*100);
- $("check-progress").textContent=done+" of "+total+" ready";
- $("check-percent").textContent=percent+"%";
- $("progress-bar").style.width=percent+"%";
+function refresh(){budget();updateItinerary();updateChecks();}
+function summary(){
+ const {v,p,invalid}=budget();
+ if(invalid.length){status("Correct the numeric fields before exporting.");$(invalid[0]).focus();return null;}
+ return ["HIDDENRIDES — ROAD TRIP PLAN",place("origin")+" → "+place("destination")+(v.round?" (round trip)":" (one way / full loop)"),"Via: "+(place("waypoints")||"Not specified"),"Distance: "+km(p.distance)+" | "+v.days+" day(s), "+v.nights+" paid night(s)","Vehicle: "+choice("vehicle")+" × "+v.vehicles+" | Travellers: "+v.people,"Fuel: "+money(p.fuel)+" ("+round1(p.litres)+" L)","Stay: "+money(p.stay),"Food: "+money(p.food),"Tolls, permits and other: "+money(p.other),"Contingency: "+money(p.buffer),"Group total: "+money(p.total),"Per traveller: "+money(p.per),"Assumptions: "+v.mileage+" km/L; "+money(v.fuel)+"/L; "+v.rooms+" room(s) × "+money(v.stay)+"/night; food "+money(v.food)+"/person/day.","","DAILY ITINERARY","Departure preference: "+$("start-time").value+"; moving average "+number("speed")+" km/h; breaks "+number("breaks")+" h/day",...legs.map((l,i)=>"Day "+(i+1)+": "+(l.rest?"Rest":(l.from||"Unassigned")+" → "+(l.to||"Unassigned")+" | "+km(l.km)+" | "+duration(l.km/number("speed")+number("breaks")))+(l.notes?" | "+l.notes:"")),$("itinerary-status").textContent,"","CHECKLIST",...checks.map(c=>(c.checked?"[x] ":"[ ] ")+c.parentElement.querySelector("span").textContent),"","Planning estimates only. Verify legal access, road conditions, weather, permits and prices.","Map (outbound): "+$("map-link").href,"https://hiddenrides.com/how-to-plan-a-road-trip"].join("\n");
 }
-boxes.forEach(box=>box.addEventListener("change",()=>{updateProgress();saveLocal(false);}));
-$("save-plan").addEventListener("click",()=>saveLocal(true));
-$("print-plan").addEventListener("click",()=>window.print());
-calculate();updateProgress();buildItinerary();
-})();
-</script>
-<script>
-(()=>{const dropdown=document.querySelector(".nav-dropdown"),toggle=document.querySelector(".nav-dropdown-toggle");if(!dropdown||!toggle)return;const close=()=>{dropdown.classList.remove("is-open");toggle.setAttribute("aria-expanded","false");};toggle.addEventListener("click",event=>{event.stopPropagation();const open=!dropdown.classList.contains("is-open");dropdown.classList.toggle("is-open",open);toggle.setAttribute("aria-expanded",String(open));});document.addEventListener("click",event=>{if(!dropdown.contains(event.target))close();});document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});dropdown.querySelectorAll("a").forEach(link=>link.addEventListener("click",close));})();
-</script>
+ids.forEach(id=>$(id).addEventListener("input",()=>{
+ if(id==="days"&&$(id).validity.valid&&$(id).value!==""){
+  if(integer("nights")===Math.max(0,previousDays-1))$("nights").value=Math.max(0,integer("days")-1);previousDays=integer("days");syncLegs();renderLegs();
+ }
+ refresh();scheduleSave();
+}));
+document.querySelectorAll('input[name="vehicle"]').forEach(el=>el.addEventListener("change",()=>{$("mileage").value=choice("vehicle")==="bike"?"30":"15";refresh();scheduleSave();}));
+document.querySelectorAll('input[name="journey"]').forEach(el=>el.addEventListener("change",()=>{refresh();scheduleSave();}));
+checks.forEach(c=>c.addEventListener("change",()=>{updateChecks();scheduleSave();}));
+$("reset-checks").addEventListener("click",()=>{if(!confirm("Clear all checklist ticks?"))return;checks.forEach(c=>c.checked=false);updateChecks();persist();});
+$("build-itinerary").addEventListener("click",()=>{syncLegs();distribute();renderLegs();refresh();persist();});
+$("reset-plan").addEventListener("click",()=>{if(!confirm("Replace your trip and checklist with the starting example?"))return;ids.forEach(id=>$(id).value=defaults[id]);selectChoice("journey","round");selectChoice("vehicle","bike");previousDays=integer("days");checks.forEach(c=>c.checked=false);legs=[];syncLegs();distribute();renderLegs();refresh();persist();});
+$("save-plan").addEventListener("click",()=>persist(true));
+$("copy-plan").addEventListener("click",async()=>{const value=summary();if(value===null)return;try{await navigator.clipboard.writeText(value);status("Plan copied to clipboard.");}catch{window.prompt("Copy the trip summary:",value);}});
+$("download-plan").addEventListener("click",()=>{const value=summary();if(value===null)return;const url=URL.createObjectURL(new Blob([value],{type:"text/plain;charset=utf-8"}));const a=make("a");a.href=url;a.download="hiddenrides-trip-plan.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status("Trip summary exported.");});
+$("print-plan").addEventListener("click",()=>{if(summary()!==null)window.print();});
+const presets={osian:["Jodhpur","Osian",65,1,"round"],samode:["Jaipur","Samode",45,1,"round"],mulshi:["Pune","Mulshi",75,2,"round"],goa:["Mumbai","Goa",600,3,"one"],nubra:["Leh","Nubra Valley",160,4,"round"],spiti:["Shimla","Kaza",450,4,"one"]};
+document.querySelectorAll("[data-route]").forEach(btn=>btn.addEventListener("click",()=>{if(!confirm("Load this example and replace the current route and daily legs?"))return;const [origin,dest,dist,days,journey]=presets[btn.dataset.route];$("origin").value=origin;$("destination").value=dest;$("waypoints").value="";$("distance").value=dist;$("detour").value=0;$("days").value=days;$("nights").value=days-1;selectChoice("journey",journey);previousDays=days;legs=[];syncLegs();distribute();renderLegs();refresh();persist();$("trip-planner").scrollIntoView();}));
+const loaded=read();previousDays=integer("days");syncLegs();if(!loaded)distribute();renderLegs();refresh();if(loaded)status("Saved trip restored.");window.addEventListener("pagehide",()=>{if(saveTimer)persist();});
+})();</script>
 <script src="/footer.js" defer></script>
-</body>
-</html>
+</body></html>
