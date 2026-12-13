@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);
+const {calculate,distance}=require('../assets/ride-dashboard.js');
+const example={km:300,mileage:35,price:105,tank:12,reserve:20,food:500,entry:100,parking:30,stay:0,other:70,speed:50,visit:2,breaks:1,days:2};
+const p=calculate(example);
+assert.equal(Math.round(p.fuel),900);
+assert.equal(Math.round(p.total),1600);
+assert.ok(Math.abs(p.range-336)<0.0001);
+assert.equal(p.refills,0);
+assert.equal(p.tripHours,9);
+assert.equal(p.perDay,150);
+assert.equal(calculate({...example,km:1000}).refills,2);
+for(const patch of [{km:''},{km:0},{mileage:0},{price:0},{reserve:100},{days:1.5},{food:-1},{speed:0},{tank:0},{km:'NaN'}])assert.equal(calculate({...example,...patch}),null);
+assert.equal(distance('Approx. 50–70 km one way*'),'140');
+assert.equal(distance('~120–140 km round trip*'),'140');
+assert.equal(distance('16 km return'),'16');
+assert.equal(distance('~15 km*'),'');
+assert.equal(distance('Short city ride*'),'');
+const footer=await readFile('footer.js','utf8');
+assert.ok(footer.includes('/assets/ride-dashboard.js?'));
+const files=(await readdir('rides')).filter(f=>f.endsWith('.html'));
+const missing=[];
+for(const f of files){const html=await readFile('rides/'+f,'utf8');if(!/<script[^>]*src=["']\/?footer\.js(?:\?[^"']*)?["']/i.test(html))missing.push(f)}
+console.log(JSON.stringify({dashboardCalculationTests:'PASS',distanceInterpretationTests:'PASS',staticRideFiles:files.length,withoutSharedLoader:missing},null,2));
+assert.equal(missing.length,0,'Every static ride file must load the shared footer script');

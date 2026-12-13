@@ -124,3 +124,5 @@ for (const loc of locs) {
 }
 
 console.log("Site validation passed: " + locs.length + " sitemap URLs, " + cleanRideSlugs.size + " canonical static ride pages, " + (new Set(querySlugs).size + new Set(links).size) + " discovery ride-link checks.");
+
+await import('./test-ride-dashboard.mjs');
