@@ -17,6 +17,16 @@ const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'h
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/ride-map',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#count')?.textContent.includes('127 matching rides'));
  assert.ok(await page.locator('#map.leaflet-container').count(),'Leaflet not initialized');
+ await page.locator('#near-me').click();
+ await page.waitForFunction(()=>document.querySelector('#atlas-radius').value==='100'&&!document.querySelector('#nearby-controls').hidden&&document.querySelector('#map-status').textContent.includes('Location enabled'));
+ assert.ok(await page.locator('#list .item').count()>0);
+ assert.ok(await page.locator('#list .item').count()<127);
+ const distances=await page.locator('#list .nearby-distance').allTextContents();const km=distances.map(t=>parseInt(t,10));assert.ok(km.length>0&&km.every((v,i)=>v<=100&&(i===0||km[i-1]<=v)));
+ await page.locator('#clear-location').click();await page.waitForFunction(()=>document.querySelector('#count').textContent.includes('127 matching rides'));
+ assert.equal(await page.locator('#nearby-controls').isVisible(),false);
+ await ctx.setGeolocation({latitude:0,longitude:0});await page.locator('#near-me').click();await page.waitForFunction(()=>document.querySelector('#list').textContent.includes('catalogue may not yet cover your area'));
+ await page.locator('#list').getByRole('button',{name:'Widen search radius'}).click();assert.equal(await page.locator('#atlas-radius').inputValue(),'200');
+ await page.locator('#clear-location').click();await page.waitForFunction(()=>document.querySelector('#count').textContent.includes('127 matching rides'));await ctx.setGeolocation({latitude:26.94,longitude:75.81});
  assert.equal(await page.locator('#simple-advanced').evaluate(e=>e.open),false);
  assert.equal(await page.locator('#simple-trip').evaluate(e=>e.open),false);
  await page.locator('#simple-filter-toggle').click();assert.equal(await page.locator('#simple-advanced').evaluate(e=>e.open),true);
