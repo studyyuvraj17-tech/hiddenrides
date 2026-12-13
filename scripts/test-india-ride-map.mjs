@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFile,access} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {road,round,fuel,distance,matches}=require('../assets/india-ride-map.js');
+const data=JSON.parse(await readFile('assets/india-rides.json','utf8'));
+const xml=await readFile('sitemap.xml','utf8'),html=await readFile('ride-map.html','utf8'),ride=await readFile('ride.html','utf8');
+const slugs=[...xml.matchAll(/<loc>https:\/\/hiddenrides\.com\/rides\/([a-z0-9-]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(new Set(data.map(d=>d.slug)).size,data.length);
+for(const s of slugs)assert.ok(data.some(d=>d.slug===s&&d.href==='/rides/'+s),'Missing map listing: '+s);
+for(const d of data){assert.ok(d.name&&d.city&&d.types.length&&d.route);if(d.c)assert.ok(d.c.length===2&&d.c.every(Number.isFinite)&&d.c[0]>=6&&d.c[0]<=38&&d.c[1]>=68&&d.c[1]<=98,'Invalid coordinate: '+d.slug);if(d.href.startsWith('/rides/'))await access(d.href.slice(1)+'.html');else assert.ok(d.href==='/ride?place='+d.slug&&ride.includes(d.slug));}
+assert.ok(!data.some(d=>d.slug==='viewpoints'||d.slug==='death-valley'));
+const loop=data.find(d=>d.slug==='damdama-sohna-loop');
+assert.equal(road(loop),null);assert.equal(round(loop),140);assert.equal(fuel(loop,35,105),420);
+const kay=data.find(d=>d.slug==='kaylana');assert.equal(road(kay),8);assert.equal(fuel(kay,35,105),48);
+assert.equal(fuel({km:null,round:null},35,105),null);assert.equal(fuel(kay,0,105),null);
+assert.equal(distance([26,75],[26,75]),0);assert.ok(Math.abs(distance([0,0],[0,1])-111.195)<0.1);
+assert.ok(matches(kay,{q:'kaylana lake',city:'jodhpur',terrain:'water',budget:'50',mileage:'35',price:'105'}));assert.ok(!matches(kay,{budget:'40',mileage:'35',price:'105'}));assert.ok(!matches(loop,{km:'300'}));assert.ok(matches(loop,{budget:'500',mileage:'35',price:'105'}));assert.ok(!matches({name:'Unknown',city:'x',types:['nature'],c:null},{mapped:true}));
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
+for(const id of ['q','city','km','terrain','duration','budget','mileage','price','sort','mapped','visible','map','list','shortlist','near-me','share-map','surprise-map'])assert.ok(ids.includes(id),'Missing UI '+id);
+assert.ok(html.includes('/assets/india-ride-map.js?'));
+console.log(JSON.stringify({mapTests:'PASS',catalogueEntries:data.length,canonicalStaticCoverage:slugs.length,pinEntries:data.filter(d=>d.c).length,sourcedNewPins:data.filter(d=>d.pinSource).length,withoutPin:data.filter(d=>!d.c).length,startingCities:[...new Set(data.map(d=>d.city))].length},null,2));
