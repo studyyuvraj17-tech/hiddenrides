@@ -59,3 +59,6 @@
   s.defer=true;
   document.head.appendChild(s);
 })();
+
+/* Shared motion is optional and does not block footer or destination tools. */
+(()=>{if(document.querySelector('script[src*="/assets/site-motion.js"]'))return;const s=document.createElement("script");s.src="/assets/site-motion.js?v=1";s.defer=true;document.head.append(s)})();
