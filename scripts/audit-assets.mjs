@@ -39,3 +39,6 @@ console.log("Asset reference audit (advisory only)");
 console.log("Scanned source files:", sources.length);
 console.log("Possible unreferenced assets:", candidates.length ? candidates.join(", ") : "none detected");
 console.log("IMPORTANT: do not delete candidates automatically; runtime-generated paths and external references require manual review.");
+
+// Include static destination image coverage in the existing advisory audit.
+await import('./audit-destination-images.mjs');
