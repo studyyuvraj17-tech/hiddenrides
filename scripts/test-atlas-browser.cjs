@@ -17,11 +17,17 @@ const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'h
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/ride-map',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#count')?.textContent.includes('127 matching rides'));
  assert.ok(await page.locator('#map.leaflet-container').count(),'Leaflet not initialized');
+ assert.equal(await page.locator('#simple-advanced').evaluate(e=>e.open),false);
+ assert.equal(await page.locator('#simple-trip').evaluate(e=>e.open),false);
+ await page.locator('#simple-filter-toggle').click();assert.equal(await page.locator('#simple-advanced').evaluate(e=>e.open),true);
+ await page.locator('#simple-filter-toggle').click();assert.equal(await page.locator('#simple-advanced').evaluate(e=>e.open),false);
  await page.locator('#q').fill('nahargarh');await page.waitForFunction(()=>document.querySelectorAll('#list .item').length===1);
  await page.locator('#list').getByRole('button',{name:'Preview',exact:true}).click();
  assert.match(await page.locator('#atlas-preview h2').innerText(),/nahargarh/i);
  await page.locator('#atlas-preview').getByRole('button',{name:'Save place',exact:true}).click();
+ await page.locator('#atlas-preview').getByText('More ride options',{exact:true}).click();
  await page.locator('#atlas-preview').getByRole('button',{name:'Mark visited',exact:true}).click();
+ await page.locator('#simple-journal > summary').click();
  assert.match(await page.locator('#atlas-stats').innerText(),/1 saved · 1 visited/);
  await page.locator('#atlas-preview').getByRole('button',{name:'Add itinerary stop',exact:true}).click();
  assert.match(await page.locator('#atlas-stops').innerText(),/nahargarh/i);
@@ -31,8 +37,10 @@ const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'h
  assert.match(await page.locator('#atlas-trip-total').innerText(),/₹500/);
  const down=page.waitForEvent('download');await page.locator('#atlas-export-waypoints').click();assert.match((await down).suggestedFilename(),/waypoints\.gpx$/);
  await page.locator('#atlas-journal').fill('Test note');await page.locator('#atlas-save-note').click();assert.match(await page.locator('#atlas-journal-status').innerText(),/saved/i);
+ await page.locator('#simple-filter-toggle').click();
  await page.locator('#atlas-fullscreen').click();assert.ok(await page.locator('html.atlas-expanded').count());
  await page.locator('#atlas-exit').click();assert.equal(await page.locator('html.atlas-expanded').count(),0);
+ await page.locator('#atlas-preview').getByText('More ride options',{exact:true}).click();
  await page.locator('#atlas-preview').getByRole('button',{name:'Explore around this pin'}).click();assert.equal(await page.locator('#atlas-radius').inputValue(),'100');
  await page.locator('#reset').click();await page.waitForFunction(()=>document.querySelector('#count')?.textContent.includes('127 matching rides'));
  await page.locator('#atlas-collection').selectOption('saved');assert.equal(await page.locator('#list .item').count(),1);
