@@ -1,0 +1,24 @@
+name: Atlas browser smoke test
+on:
+  pull_request:
+    paths:
+      - 'ride-map.html'
+      - 'assets/india-ride-map.js'
+      - 'assets/india-rides.json'
+      - 'scripts/test-atlas-browser.cjs'
+      - '.github/workflows/atlas-browser-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --package-lock=false playwright@1.51.1 leaflet@1.9.4 leaflet.markercluster@1.5.3
+      - run: npx playwright install chromium --with-deps
+      - run: node scripts/test-atlas-browser.cjs
