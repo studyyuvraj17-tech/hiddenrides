@@ -41,4 +41,6 @@ console.log("Possible unreferenced assets:", candidates.length ? candidates.join
 console.log("IMPORTANT: do not delete candidates automatically; runtime-generated paths and external references require manual review.");
 
 // Include static destination image coverage in the existing advisory audit.
+// Check remote images as an advisory report as well as local references.
+process.env.CHECK_REMOTE_IMAGES ??= '1';
 await import('./audit-destination-images.mjs');
