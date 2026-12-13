@@ -54,11 +54,120 @@
  @media(max-width:720px){.site-header{height:68px;padding:0 2px;gap:12px}.site-header .logo{font-size:19px;flex:0 0 auto}.site-header .header-actions{gap:8px}.site-header .nav-dropdown-toggle,.site-header .find-ride-button{height:44px;padding:0 13px;font-size:12px}.site-header .find-ride-button{min-width:0}.site-header .nav-dropdown-panel{top:calc(100% + 9px);right:0;min-width:min(245px,calc(100vw - 28px));max-height:70dvh;overflow-y:auto}.intro{padding:26px 0 22px}.intro h1{font-size:clamp(39px,10vw,54px);letter-spacing:-2.5px}.section{padding:24px 0}.section-head h2{font-size:26px}}
  @media(max-width:380px){.site-header{gap:8px}.site-header .logo{font-size:17px}.site-header .header-actions{gap:6px}.site-header .nav-dropdown-toggle,.site-header .find-ride-button{padding:0 10px;font-size:11px}}
  @media print{body>div.wrap:first-of-type,.site-header{display:none!important}.intro h1{font-size:30pt;letter-spacing:-1px}.panel,.budget{background:#fff;color:#111;border:1px solid #aaa}.budget .kicker,.budget .amount{color:#111!important}.guide-grid,.routes{display:none}}
- </style>
-</head><body><a class="skip" href="#main">Skip to planner</a>
+ 
+/* Road-trip motion system — page-local, no external animation dependency. */
+:root{--motion-ease:cubic-bezier(.2,.75,.22,1);--motion-spring:cubic-bezier(.2,.85,.3,1.15)}
+.motion-progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--lime);transform:scaleX(0);transform-origin:left;z-index:1000;pointer-events:none}
+.motion-tools{display:flex;align-items:center;justify-content:flex-end;margin-top:10px}
+.motion-toggle{display:none;min-height:38px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:700 12px/1.3 Inter,system-ui,sans-serif;align-items:center;gap:7px}
+.motion-ready .motion-toggle{display:inline-flex}
+.motion-toggle svg{width:16px;height:16px;flex-shrink:0}
+.intro h1 span{display:inline-block;position:relative;isolation:isolate}
+.intro h1 span:after{content:"";position:absolute;left:0;bottom:2px;width:100%;height:clamp(5px,1vw,9px);background:var(--lime);opacity:.48;z-index:-1;transform:scaleX(1);transform-origin:left;border-radius:2px}
+.intro-note{position:relative;overflow:hidden;isolation:isolate}
+.intro-note:before{content:"";position:absolute;width:180px;height:180px;right:-105px;top:-100px;border-radius:50%;background:radial-gradient(circle,#b7df002b,transparent 70%);pointer-events:none;z-index:-1}
+.motion-route{display:block;width:100%;height:auto;margin:0 0 10px;overflow:visible}
+.motion-route .route-track{stroke:#dce1d5;stroke-width:2;fill:none;stroke-dasharray:4 5}
+.motion-route .route-trace{stroke:#9abc00;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.motion-route .route-point{fill:#fff;stroke:#719000;stroke-width:2}
+.motion-route .route-end{fill:var(--lime);stroke:#111315;stroke-width:2}
+.motion-route .route-label{font:750 8px Inter,system-ui,sans-serif;letter-spacing:1px;fill:#626b72}
+.motion-route .route-beacon{fill:none;stroke:#8cab00;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.steps a{position:relative;transition:background .25s,color .25s,box-shadow .25s;flex-shrink:0}
+.steps a span{transition:background .3s,border-color .3s,color .3s,transform .3s}
+.steps a.is-current{background:#eef4cf;box-shadow:inset 0 0 0 1px #d6e5a3;color:#111315}
+.steps a.is-current span{background:var(--lime);color:#111315;border-color:#a8ca00}
+.steps a.is-current:after{content:"";position:absolute;bottom:2px;left:38px;right:12px;height:2px;background:#91ad00;border-radius:5px;transform-origin:left}
+.panel,.day-item,.check-group,.guide-grid article,.routes article,.stat,.faq{transition:border-color .28s,box-shadow .28s,background-color .28s,transform .28s var(--motion-ease)}
+.panel:not(.budget):focus-within{border-color:#b6c972;box-shadow:0 0 0 3px #b7df0017}
+.field input:not([type=checkbox]):not([type=radio]),.field select,.field textarea{transition:border-color .22s,box-shadow .22s,background-color .22s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#91ad00;box-shadow:0 0 0 4px #b7df002a;outline:none}
+.field label{transition:color .2s}.field:focus-within label{color:#607900}
+.choice{transition:background-color .24s,border-color .24s,box-shadow .24s}
+.choice:has(input:checked){box-shadow:inset 0 0 0 1px #a8ca0055}
+.btn,.find-ride-button,.nav-dropdown-toggle,.motion-toggle{position:relative;isolation:isolate;overflow:hidden;transition:transform .24s var(--motion-ease),background-color .24s,border-color .24s,box-shadow .24s}
+.btn:active,.find-ride-button:active,.nav-dropdown-toggle:active,.motion-toggle:active{transform:scale(.96)}
+.btn.primary{box-shadow:0 3px 0 #91ad00}
+.btn.primary:active{box-shadow:0 0 0 #91ad00}
+.motion-ripple{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:currentColor;opacity:.16;pointer-events:none;z-index:-1;transform:translate(-50%,-50%)}
+.budget .amount,.budget .group-total dd{font-variant-numeric:tabular-nums;position:relative;isolation:isolate}
+.budget .amount{transform-origin:left center}
+.budget .amount[data-counting],.budget .group-total dd[data-counting]{color:transparent!important}
+.budget .amount[data-counting]:after,.budget .group-total dd[data-counting]:after{content:attr(data-counting);position:absolute;inset:0;pointer-events:none;color:var(--lime)}
+.budget .group-total dd[data-counting]:after{color:white}
+.budget-bar span{transition:width .55s var(--motion-ease);flex-shrink:0}
+.budget .group-total{transition:border-color .3s}
+.budget .status{transition:color .3s}
+.budget .status.motion-saved{color:var(--lime)}
+.day-item{position:relative}
+.day-item:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--lime);transform:scaleY(0);transform-origin:top;transition:transform .28s var(--motion-ease)}
+.day-item:focus-within:before,.day-item:hover:before{transform:scaleY(1)}
+.check-item{transition:background-color .2s,color .2s;position:relative}
+.check-item input{transition:transform .25s var(--motion-spring)}
+.check-item:has(input:checked){background:#f7fbe8;border-radius:6px}
+.check-item span{transition:color .22s}
+#progress-bar.motion-native-progress{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.motion-check-progress{height:13px;background:#e2e5e7;overflow:hidden;border-radius:99px;margin:6px 0 18px;position:relative}
+.motion-check-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#91ad00,var(--lime));border-radius:99px;transition:width .6s var(--motion-ease);position:relative}
+.motion-check-progress i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff65 50%,transparent 70%);transform:translateX(-110%);pointer-events:none}
+.motion-celebration{position:absolute;inset:0;overflow:hidden;border-radius:20px;pointer-events:none;z-index:4}
+.motion-confetti{position:absolute;left:var(--x);top:18px;width:7px;height:10px;border-radius:2px;background:var(--c);opacity:0;transform:translateY(0)}
+.routes article,.guide-grid article{position:relative;overflow:hidden;isolation:isolate}
+.routes article:before,.guide-grid article:before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 4px 4px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--motion-ease)}
+.routes article:focus-within:before,.guide-grid article:focus-within:before{transform:scaleX(1)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:19px;font-weight:500;line-height:1;background:white;transition:transform .25s,background .25s}
+.faq[open] summary:after{transform:rotate(45deg);background:#eef4cf;border-color:#d6e5a3}
+@media(hover:hover) and (pointer:fine){
+ .btn:hover,.find-ride-button:hover,.nav-dropdown-toggle:hover,.motion-toggle:hover{transform:translateY(-2px);box-shadow:0 5px 14px #11131514}
+ .btn.primary:hover{background:#a8ca00;box-shadow:0 5px 14px #91ad0040}
+ .routes article:hover,.guide-grid article:hover{transform:translateY(-4px);border-color:#b9c695;box-shadow:0 10px 26px #11131512}
+ .routes article:hover:before,.guide-grid article:hover:before{transform:scaleX(1)}
+ .day-item:hover,.check-group:hover,.stat:hover{border-color:#b9c695;box-shadow:0 5px 14px #1113150a}
+ .choice:hover{border-color:#91ad00}
+}
+@keyframes hr-enter{from{opacity:.12;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hr-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hr-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes hr-beacon{0%{opacity:.65;transform:scale(.8)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes hr-pop{0%{transform:scale(.85)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes hr-sheen{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes hr-faq{from{opacity:.25;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hr-menu{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hr-confetti{0%{opacity:0;transform:translateY(-8px) rotate(0deg)}18%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),100px) rotate(var(--rot))}}
+.motion-ready:not(.motion-off) .intro .crumb{animation:hr-enter .48s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .intro .kicker{animation:hr-enter .55s .07s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .intro h1{animation:hr-enter .7s .13s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .intro h1 span:after{animation:hr-line .65s .55s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .intro>div>p:last-child{animation:hr-enter .65s .24s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .intro-note{animation:hr-enter .7s .22s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .motion-route .route-trace{animation:hr-trace 1.3s .38s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .motion-route .route-beacon{animation:hr-beacon 1.1s 1.55s ease-out 2}
+.motion-ready:not(.motion-off) .steps a.is-current:after{animation:hr-line .3s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .site-header .nav-dropdown.is-open .nav-dropdown-panel{animation:hr-menu .23s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .faq[open] p{animation:hr-faq .3s var(--motion-ease) both}
+.motion-ready:not(.motion-off) .motion-check-progress.is-updated i:after{animation:hr-sheen .6s ease-out}
+.motion-ready:not(.motion-off) .motion-confetti{animation:hr-confetti .95s var(--delay) ease-out both}
+.motion-ready:not(.motion-off) .check-item input:checked.motion-pop{animation:hr-pop .32s var(--motion-spring)}
+.motion-ready:not(.motion-off) .motion-enter{animation:hr-enter .55s var(--motion-delay,0ms) var(--motion-ease) both}
+.motion-ready:not(.motion-off) .motion-enter:focus-within{animation:none}
+.motion-off *, .motion-off *:before,.motion-off *:after{animation:none!important;transition:none!important}
+.motion-off{scroll-behavior:auto!important}
+.motion-off .motion-progress,.motion-off .motion-celebration{display:none}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .motion-progress,.motion-celebration{display:none}
+}
+@media(max-width:720px){.motion-tools{justify-content:flex-start}.motion-route{max-width:250px}.intro-note{padding:12px 14px}.motion-toggle{min-height:44px}.motion-progress{height:2px}}
+@media print{.motion-progress,.motion-tools,.motion-route,.motion-celebration{display:none!important}*,*:before,*:after{animation:none!important;transition:none!important;transform:none!important}.budget .amount[data-counting],.budget .group-total dd[data-counting]{color:#111!important}.budget [data-counting]:after{display:none!important}}
+
+</style>
+</head><body><div class="motion-progress" id="page-motion-progress" aria-hidden="true"></div><a class="skip" href="#main">Skip to planner</a>
 <div class="wrap"><header class="site-header"><a class="logo" href="/"><img class="brand-bike" src="/assets/favicon.svg" alt="">HIDDEN<b>RIDES</b></a><div class="header-actions"><div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu <span class="menu-chevron">⌄</span></button><nav id="site-menu" class="nav-dropdown-panel" aria-label="Main navigation"><a href="/#explore">Explore</a><a href="/#why">Our idea</a><a href="/#how">How it works</a><a href="/motorcycle-rides-near-me">Rides near me</a><a href="/best-bike-rides-in-india">Best rides in India</a><a href="/how-to-plan-a-road-trip" aria-current="page">How to plan a road trip</a><a href="/explore-trips">Explore trips</a><a href="/ride-map">Ride map</a><a href="/events">Events</a><a href="/#faq">FAQs</a></nav></div><a class="find-ride-button" href="/discover">Find a ride</a></div></header></div>
 <main id="main">
-<div class="wrap intro"><div><p class="crumb"><a href="/">Home</a> / Road trip planner</p><div class="kicker">Free planning toolkit · India</div><h1>Plan your <span>road trip.</span></h1><p>Build a realistic route, estimate fuel and trip costs, organise each riding day and check what you need before leaving. For motorcycles and cars.</p></div><aside class="intro-note"><strong>Make it yours.</strong> Start with the sample below or enter your own numbers. Your plan is editable, works without an account and stays in this browser when saved.</aside></div>
+<div class="wrap intro"><div><p class="crumb"><a href="/">Home</a> / Road trip planner</p><div class="kicker">Free planning toolkit · India</div><h1>Plan your <span>road trip.</span></h1><p>Build a realistic route, estimate fuel and trip costs, organise each riding day and check what you need before leaving. For motorcycles and cars.</p></div><aside class="intro-note"><svg class="motion-route" viewBox="0 0 220 65" aria-hidden="true" focusable="false"><path class="route-track" d="M13 41 C33 41 42 15 69 15 S98 46 121 46 S151 17 175 17 L207 17"/><path class="route-trace" pathLength="1" d="M13 41 C33 41 42 15 69 15 S98 46 121 46 S151 17 175 17 L207 17"/><circle class="route-point" cx="13" cy="41" r="4.5"/><circle class="route-point" cx="69" cy="15" r="4"/><circle class="route-point" cx="121" cy="46" r="4"/><circle class="route-beacon" cx="207" cy="17" r="8"/><circle class="route-end" cx="207" cy="17" r="5.5"/><text class="route-label" x="5" y="59">START</text><text class="route-label" x="94" y="62">STOPS</text><text class="route-label" x="185" y="8">FINISH</text></svg><strong>Make it yours.</strong> Start with the sample below or enter your own numbers. Your plan is editable, works without an account and stays in this browser when saved.<div class="motion-tools"><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" title="Turn decorative motion on or off"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Reduce motion</span></button></div></aside></div>
 <nav class="steps" aria-label="Planning steps"><div class="wrap"><a href="#trip-planner"><span>1</span> Route &amp; costs</a><a href="#itinerary"><span>2</span> Daily itinerary</a><a href="#checklist"><span>3</span> Checklist</a><a href="#route-inspiration"><span>4</span> Route ideas</a><a href="#guide"><span>5</span> Planning guide</a></div></nav>
 <noscript><p class="wrap no-js">Enable JavaScript for calculations, editable itineraries and saving. The written guide and checklist remain available.</p></noscript>
 <div class="wrap">
@@ -248,5 +357,158 @@ const loaded=read();previousDays=integer("days");syncLegs();if(!loaded)distribut
 <script>
 (()=>{function initSiteMenu(){const dropdown=document.querySelector('.site-header .nav-dropdown');const toggle=document.querySelector('.site-header .nav-dropdown-toggle');const panel=document.querySelector('.site-header #site-menu');if(!dropdown||!toggle||!panel||toggle.dataset.menuReady)return;toggle.dataset.menuReady='1';const close=()=>{dropdown.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');};toggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const open=!dropdown.classList.contains('is-open');dropdown.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));});panel.addEventListener('click',e=>{if(e.target.closest('a'))close();});document.addEventListener('click',e=>{if(!dropdown.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();toggle.focus();}});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initSiteMenu);}else{initSiteMenu();}})();
 </script>
+<script>
+(()=>{
+"use strict";
+const root=document.documentElement;
+const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
+const toggle=document.getElementById("motion-toggle");
+const prefKey="hiddenrides-planner-reduce-motion";
+let userOff=false;
+try{userOff=localStorage.getItem(prefKey)==="1";}catch{}
+const active=()=>!userOff&&!mq.matches;
+const animations=new Map();
+const countFrames=new Map();
+const motionProgress=document.getElementById("page-motion-progress");
+const nav=[...document.querySelectorAll(".steps a")].map(a=>({a,section:document.querySelector(a.getAttribute("href"))})).filter(x=>x.section);
+const progress=document.getElementById("progress-bar");
+const progressVisual=document.createElement("div");progressVisual.className="motion-check-progress";progressVisual.setAttribute("aria-hidden","true");
+const fill=document.createElement("i");progressVisual.append(fill);progress.after(progressVisual);progress.classList.add("motion-native-progress");
+const checkPanel=progress.closest(".panel");
+const previousPosition=getComputedStyle(checkPanel).position;
+if(previousPosition==="static")checkPanel.style.position="relative";
+let lastCheck=Number(progress.value),confettiLayer=null;
+function clearCount(el){const state=countFrames.get(el);if(state)cancelAnimationFrame(state.frame);countFrames.delete(el);el.removeAttribute("data-counting");}
+function applyPreference(){
+ root.classList.toggle("motion-off",!active());toggle.setAttribute("aria-pressed",String(!active()));toggle.querySelector("span").textContent=mq.matches?"Device motion reduced":userOff?"Enable motion":"Reduce motion";
+ toggle.disabled=mq.matches;
+ if(!active()){
+  animations.forEach(a=>a.cancel());animations.clear();
+  [...countFrames.keys()].forEach(clearCount);
+  document.querySelectorAll(".motion-enter").forEach(el=>el.classList.remove("motion-enter"));
+  if(confettiLayer){confettiLayer.remove();confettiLayer=null;}
+ }
+}
+toggle.addEventListener("click",()=>{userOff=!userOff;try{localStorage.setItem(prefKey,userOff?"1":"0");}catch{}applyPreference();});
+if(mq.addEventListener)mq.addEventListener("change",applyPreference);else if(mq.addListener)mq.addListener(applyPreference);
+applyPreference();root.classList.add("motion-ready");
+function animate(el,frames,options){
+ if(!active()||!el.animate)return;
+ const prior=animations.get(el);if(prior)prior.cancel();
+ const a=el.animate(frames,options);animations.set(el,a);a.onfinish=a.oncancel=()=>{if(animations.get(el)===a)animations.delete(el);};
+}
+let scrollPending=false;
+function scrollUpdate(){
+ scrollPending=false;
+ const height=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ const ratio=height?Math.max(0,Math.min(1,window.scrollY/height)):0;
+ motionProgress.style.transform="scaleX("+ratio+")";
+ const steps=document.querySelector(".steps"),top=Math.max(0,steps.getBoundingClientRect().bottom)+24;
+ let current=nav[0];for(const item of nav){if(item.section.getBoundingClientRect().top<=top)current=item;}
+ nav.forEach(item=>{const yes=item===current;item.a.classList.toggle("is-current",yes);if(yes)item.a.setAttribute("aria-current","location");else item.a.removeAttribute("aria-current");});
+}
+function queueScroll(){if(scrollPending)return;scrollPending=true;requestAnimationFrame(scrollUpdate);}
+window.addEventListener("scroll",queueScroll,{passive:true});window.addEventListener("resize",queueScroll,{passive:true});queueScroll();
+if("ResizeObserver" in window){const resize=new ResizeObserver(queueScroll);resize.observe(document.querySelector("main"));}
+const revealed=new WeakSet();
+let revealObserver=null;
+if("IntersectionObserver" in window){
+ revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   const el=entry.target;revealObserver.unobserve(el);if(revealed.has(el))return;revealed.add(el);
+   if(!active()||el.contains(document.activeElement))return;
+   el.classList.add("motion-enter");el.addEventListener("animationend",()=>el.classList.remove("motion-enter"),{once:true});
+  });
+ },{threshold:.12,rootMargin:"0px 0px -16px 0px"});
+}
+function observeItems(items){
+ items.forEach((el,i)=>{
+  if(revealed.has(el))return;
+  if(el.getBoundingClientRect().top<window.innerHeight*.72){revealed.add(el);return;}
+  el.style.setProperty("--motion-delay",Math.min(i%3*55,110)+"ms");if(revealObserver)revealObserver.observe(el);
+ });
+}
+observeItems([...document.querySelectorAll(".section-head,.stack>.panel,.stat,.day-item,.check-group,.routes article,.guide-grid article,.faq")]);
+const dayList=document.getElementById("day-list");
+new MutationObserver(records=>{
+ if(!records.some(r=>r.type==="childList"))return;
+ observeItems([...dayList.querySelectorAll(".day-item")]);queueScroll();
+}).observe(dayList,{childList:true});
+function readAmount(text){const value=text.replace(/[^\d.-]/g,"");return text.includes("₹")&&value!==""?Number(value):NaN;}
+const format=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
+const amounts=[document.getElementById("per-person"),document.getElementById("group-cost")];
+amounts.forEach(el=>{
+ let target=readAmount(el.textContent),visible=target;
+ const observer=new MutationObserver(()=>{
+  const next=readAmount(el.textContent);
+  if(Object.is(next,target))return;
+  target=next;clearCount(el);
+  if(!active()||!Number.isFinite(next)||!Number.isFinite(visible)){
+   visible=next;return;
+  }
+  const start=visible,begin=performance.now(),ms=420;
+  el.setAttribute("data-counting",format.format(start));
+  const tick=now=>{
+   if(!active()){visible=target;clearCount(el);return;}
+   const t=Math.max(0,Math.min(1,(now-begin)/ms));
+   visible=start+(next-start)*(1-Math.pow(1-t,3));
+   if(t>=1){visible=next;clearCount(el);return;}
+   el.setAttribute("data-counting",format.format(visible));
+   countFrames.set(el,{frame:requestAnimationFrame(tick)});
+  };
+  countFrames.set(el,{frame:requestAnimationFrame(tick)});
+  if(el.id==="per-person")animate(el,[{transform:"scale(1)"},{transform:"scale(1.035)",offset:.4},{transform:"scale(1)"}],{duration:360,easing:"ease-out"});
+ });
+ observer.observe(el,{childList:true,characterData:true,subtree:true});
+});
+function celebrate(){
+ if(!active()||!checkPanel)return;
+ if(confettiLayer)confettiLayer.remove();
+ const layer=document.createElement("div");layer.className="motion-celebration";layer.setAttribute("aria-hidden","true");confettiLayer=layer;
+ const colors=["#b7df00","#91ad00","#111315","#d5e88a"];
+ for(let i=0;i<24;i++){
+  const chip=document.createElement("i");chip.className="motion-confetti";chip.style.setProperty("--x",(6+(i*37)%88)+"%");chip.style.setProperty("--dx",((i%2?1:-1)*(12+i%6*8))+"px");chip.style.setProperty("--rot",(i%2?1:-1)*(180+i*15)+"deg");chip.style.setProperty("--delay",(i%7*28)+"ms");chip.style.setProperty("--c",colors[i%4]);layer.append(chip);
+ }
+ checkPanel.append(layer);setTimeout(()=>{layer.remove();if(confettiLayer===layer)confettiLayer=null;},1300);
+}
+function updateProgress(){
+ const now=Number(progress.value),max=Number(progress.max)||1;
+ fill.style.width=Math.max(0,Math.min(100,now/max*100))+"%";
+ if(now!==lastCheck&&active()){
+  progressVisual.classList.remove("is-updated");
+  requestAnimationFrame(()=>progressVisual.classList.add("is-updated"));
+  if(now===max&&lastCheck<max)celebrate();
+ }
+ lastCheck=now;
+}
+new MutationObserver(updateProgress).observe(progress,{attributes:true,attributeFilter:["value","max"]});updateProgress();
+document.addEventListener("change",e=>{
+ if(!active())return;
+ const el=e.target;
+ if(el.matches(".check-item input:checked")){
+  el.classList.add("motion-pop");el.addEventListener("animationend",()=>el.classList.remove("motion-pop"),{once:true});
+ }
+ if(el.matches('.choice input'))animate(el.closest(".choice"),[{transform:"scale(.985)"},{transform:"scale(1)"}],{duration:220,easing:"ease-out"});
+});
+document.addEventListener("pointerdown",e=>{
+ if(!active()||e.button!==0)return;
+ const el=e.target.closest(".btn,.find-ride-button,.nav-dropdown-toggle,.motion-toggle");
+ if(!el||el.disabled||!el.animate)return;
+ const rect=el.getBoundingClientRect(),r=document.createElement("span");r.className="motion-ripple";r.setAttribute("aria-hidden","true");r.style.left=(e.clientX-rect.left)+"px";r.style.top=(e.clientY-rect.top)+"px";el.append(r);
+ const scale=Math.max(rect.width,rect.height)/7;
+ const a=r.animate([{transform:"translate(-50%,-50%) scale(0)",opacity:.18},{transform:"translate(-50%,-50%) scale("+scale+")",opacity:0}],{duration:480,easing:"ease-out"});
+ a.onfinish=a.oncancel=()=>r.remove();
+},{passive:true});
+const status=document.getElementById("save-status");
+let previousStatus=status.textContent;
+new MutationObserver(()=>{
+ const next=status.textContent;if(next===previousStatus)return;previousStatus=next;
+ const success=/saved|restored|copied|exported/i.test(next)&&!/unavailable/i.test(next);
+ status.classList.toggle("motion-saved",success);
+ if(success)animate(status,[{opacity:.45,transform:"translateY(3px)"},{opacity:1,transform:"translateY(0)"}],{duration:300,easing:"ease-out"});
+}).observe(status,{childList:true,characterData:true,subtree:true});
+window.addEventListener("beforeprint",()=>{[...countFrames.keys()].forEach(clearCount);});
+})();</script>
 <script src="/footer.js" defer></script>
 </body></html>
