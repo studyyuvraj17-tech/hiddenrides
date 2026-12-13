@@ -40,8 +40,8 @@
 <div class="field"><label for="origin">Starting point</label><input id="origin" type="text" value="Jodhpur" maxlength="120" autocomplete="off" aria-describedby="origin-help"><small class="hint" id="origin-help">Use an exact town or landmark.</small></div>
 <div class="field"><label for="destination">Destination / turnaround</label><input id="destination" type="text" value="Osian" maxlength="120" autocomplete="off" aria-describedby="destination-help"><small class="hint" id="destination-help">For a loop, enter the main turnaround.</small></div>
 <div class="field full"><label for="waypoints">Via stops (optional)</label><input id="waypoints" maxlength="300" placeholder="e.g. Mandore, Mathania" aria-describedby="via-help"><small class="hint" id="via-help">Comma-separated places in travel order. Maps may limit the number of stops.</small></div>
-<fieldset class="full"><legend>Journey type</legend><div class="choices"><label class="choice"><input type="radio" name="journey" value="round" checked> Round trip</label><label class="choice"><input type="radio" name="journey" value="one"> One way</label></div></fieldset>
-<div class="field"><label for="distance">Mapped one-way distance (km)</label><input id="distance" type="number" value="65" min="0" max="100000" step="any" inputmode="decimal" aria-describedby="distance-help"><small class="hint" id="distance-help">For round trips, the planner doubles this distance.</small></div>
+<fieldset class="full"><legend>Journey type</legend><div class="choices"><label class="choice"><input type="radio" name="journey" value="round" checked> Round trip</label><label class="choice"><input type="radio" name="journey" value="one"> One way / full loop</label></div></fieldset>
+<div class="field"><label for="distance">Mapped distance (km)</label><input id="distance" type="number" value="65" min="0" max="100000" step="any" inputmode="decimal" aria-describedby="distance-help"><small class="hint" id="distance-help">Enter outbound distance for a simple round trip; enter the full route distance in one-way / loop mode.</small></div>
 <div class="field"><label for="detour">Extra total distance (km)</label><input id="detour" type="number" value="0" min="0" max="100000" step="any" inputmode="decimal" aria-describedby="detour-help"><small class="hint" id="detour-help">Add local sightseeing or a different return route adjustment. For a longer return, enter the difference. Use one-way mode and your full loop distance for a shorter return.</small></div>
 <div class="field"><label for="days">Trip duration (days)</label><input id="days" type="number" value="1" min="1" max="60" step="1" inputmode="numeric" aria-describedby="days-help"><small class="hint" id="days-help">Includes rest / sightseeing days.</small></div>
 <div class="field"><label for="nights">Paid nights</label><input id="nights" type="number" value="0" min="0" max="60" step="1" inputmode="numeric" aria-describedby="nights-help"><small class="hint" id="nights-help">Change if you stay with friends or camp.</small></div>
@@ -156,9 +156,10 @@ function updateItinerary(){
  legs.forEach((leg,i)=>{const h=leg.rest?0:leg.km/speed+breaks;hours+=h;if(h>max)over++;const el=$("leg-time-"+i);if(el)el.textContent=leg.rest?"Rest day":duration(h)+(h>max?" · above your limit":"")+(leg.km===0?" · no distance entered":"");});
  $("target-km").textContent=km(p.distance);$("assigned-km").textContent=km(assigned);$("total-hours").textContent=duration(hours);
  const missing=legs.filter(l=>!l.rest&&(!l.from.trim()||!l.to.trim())).length;
+ const mismatch=legs.length>0&&((place("origin")&&legs[0].from.trim().toLowerCase()!==place("origin").toLowerCase())||(!legs[legs.length-1].rest&&(choice("journey")==="round"?place("origin"):place("destination"))&&legs[legs.length-1].to.trim().toLowerCase()!==(choice("journey")==="round"?place("origin"):place("destination")).toLowerCase()));
  const routeMessage=diff>0?km(diff)+" still unassigned.":diff<0?km(-diff)+" over your trip distance.":"Daily distances match your trip total.";
- $("itinerary-status").textContent=routeMessage+(over?" "+over+" day(s) exceed your personal time limit.":"")+(missing?" "+missing+" travel day(s) need start/end stops.":"")+" Typical departure: "+($("start-time").value||"not set")+".";
- $("itinerary-status").classList.toggle("warn",diff!==0||over>0||missing>0);
+ $("itinerary-status").textContent=routeMessage+(over?" "+over+" day(s) exceed your personal time limit.":"")+(missing?" "+missing+" travel day(s) need start/end stops.":"")+(mismatch?" Check that the first and last stops match your route.":"")+" Typical departure: "+($("start-time").value||"not set")+".";
+ $("itinerary-status").classList.toggle("warn",diff!==0||over>0||missing>0||mismatch);
 }
 function updateChecks(){const done=checks.filter(c=>c.checked).length;$("check-progress").textContent=done+" of "+checks.length+" ready";$("check-percent").textContent=Math.round(done/checks.length*100)+"%";$("progress-bar").max=checks.length;$("progress-bar").value=done;}
 function persist(show=false){
@@ -168,8 +169,22 @@ function persist(show=false){
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>persist(),350);}
 function read(){
  try{
-  const data=JSON.parse(localStorage.getItem(key)||"null");
-  if(!data||!data.fields)return false;
+  let data=JSON.parse(localStorage.getItem(key)||"null");
+  if(!data||!data.fields){
+   const legacy=JSON.parse(localStorage.getItem("hiddenrides-ride-planner-v2")||"null");
+   if(!legacy||!legacy.fields)return false;
+   const f=legacy.fields, days=clamp(Math.round(Number(f.days)||1),1,60),people=clamp(Math.round(Number(f.people)||1),1,60);
+   const migrated={};
+   ["origin","destination","distance","days","vehicles","people","mileage","fuel","stay","food","other","tolls"].forEach(id=>{if(f[id]!==undefined)migrated[id]=String(f[id]);});
+   migrated.nights=String(days-1);migrated.rooms=String(people);
+   migrated.buffer=String(clamp((Number(f.buffer)||0)*100,0,100));
+   const match=String(f["start-time"]||"").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+   if(match)migrated["start-time"]=String(Number(match[1])%12+(match[3].toUpperCase()==="PM"?12:0)).padStart(2,"0")+":"+match[2];
+   data={fields:migrated,journey:"one",vehicle:legacy.vehicle,checks:[]};
+   ids.forEach(id=>{if(typeof data.fields[id]==="string")$(id).value=data.fields[id];});
+   selectChoice("journey",data.journey);selectChoice("vehicle",data.vehicle);
+   syncLegs();distribute();return true;
+  }
   ids.forEach(id=>{if(typeof data.fields[id]==="string")$(id).value=data.fields[id];});
   selectChoice("journey",data.journey);selectChoice("vehicle",data.vehicle);
   if(Array.isArray(data.legs))legs=data.legs.slice(0,60).map(l=>({from:String(l.from||"").slice(0,120),to:String(l.to||"").slice(0,120),km:l.rest?0:clamp(Number(l.km)||0,0,200000),rest:!!l.rest,notes:String(l.notes||"").slice(0,800)}));
@@ -200,7 +215,7 @@ $("download-plan").addEventListener("click",()=>{const value=summary();if(value=
 $("print-plan").addEventListener("click",()=>{if(summary()!==null)window.print();});
 const presets={osian:["Jodhpur","Osian",65,1,"round"],samode:["Jaipur","Samode",45,1,"round"],mulshi:["Pune","Mulshi",75,2,"round"],goa:["Mumbai","Goa",600,3,"one"],nubra:["Leh","Nubra Valley",160,4,"round"],spiti:["Shimla","Kaza",450,4,"one"]};
 document.querySelectorAll("[data-route]").forEach(btn=>btn.addEventListener("click",()=>{if(!confirm("Load this example and replace the current route and daily legs?"))return;const [origin,dest,dist,days,journey]=presets[btn.dataset.route];$("origin").value=origin;$("destination").value=dest;$("waypoints").value="";$("distance").value=dist;$("detour").value=0;$("days").value=days;$("nights").value=days-1;selectChoice("journey",journey);previousDays=days;legs=[];syncLegs();distribute();renderLegs();refresh();persist();$("trip-planner").scrollIntoView();}));
-const loaded=read();previousDays=integer("days");syncLegs();if(!loaded)distribute();renderLegs();refresh();if(loaded)status("Saved trip restored.");window.addEventListener("pagehide",()=>{if(saveTimer)persist();});
+const loaded=read();previousDays=integer("days");syncLegs();if(!loaded)distribute();renderLegs();refresh();if(loaded){persist();status("Saved trip restored. Review route, room costs and checklist before travel.");}window.addEventListener("pagehide",()=>{if(saveTimer)persist();});
 })();</script>
 <script src="/footer.js" defer></script>
 </body></html>
