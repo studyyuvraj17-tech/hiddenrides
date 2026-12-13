@@ -414,6 +414,8 @@
     const nav = header.querySelector("nav");
     if (!nav || nav.querySelector("[aria-label='Legal']")) return;
     if (header.querySelector(".mobile-menu-toggle")) return;
+    // The homepage already has an accessible nested dropdown and its own menu controller.
+    if (document.body.classList.contains("hr-home") && header.querySelector(".nav-dropdown-toggle") && nav.closest(".nav-dropdown")) return;
 
     nav.classList.add("mobile-nav-panel");
     if (!nav.id) nav.id = "mobile-site-navigation";
