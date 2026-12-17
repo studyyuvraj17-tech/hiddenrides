@@ -10,7 +10,7 @@
     if (!document.querySelector('link[data-hr-brand-footer]')) {
       const css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = '/footer.css?v=2';
+      css.href = '/assets/ride-footer.css';
       css.dataset.hrBrandFooter = 'true';
       document.head.append(css);
     }
@@ -22,14 +22,32 @@
     footer.innerHTML = `
       <div class="site-footer-brand">
         <a class="site-footer-logo" href="/" aria-label="HiddenRides home"><img src="/assets/favicon.svg" alt="" width="30" height="30"><span>HIDDEN<strong>RIDES</strong></span></a>
-        <p>Discover roads worth getting lost on. Find the places, people and journeys that make every ride memorable.</p>
+        <p>Discover roads worth getting lost on.</p>
       </div>
       <div class="site-footer-links">
-        <nav class="site-footer-column" aria-label="Explore"><h2>Explore</h2><a href="/discover">Find a ride</a><a href="/explore-trips">Explore trips</a><a href="/ride-map">Ride map</a><a href="/events">Events</a><a href="/motorcycle-rides-near-me">Rides near me</a><a href="/how-to-plan-a-road-trip">Road trip planner</a></nav>
-        <nav class="site-footer-column" aria-label="HiddenRides"><h2>HiddenRides</h2><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a></nav>
+        <nav class="site-footer-column" aria-label="Explore"><h2>Explore</h2>
+          <a href="/discover">Find a ride</a><a href="/explore-trips">Explore trips</a><a href="/ride-map">Ride map</a><a href="/events">Events</a>
+        </nav>
+        <nav class="site-footer-column" aria-label="Plan"><h2>Plan a ride</h2>
+          <a href="/motorcycle-rides-near-me">Rides near me</a><a href="/best-bike-rides-in-india">Best rides in India</a><a href="/how-to-plan-a-road-trip">Road trip planner</a>
+        </nav>
+        <nav class="site-footer-column" aria-label="HiddenRides"><h2>HiddenRides</h2>
+          <a href="/about">About</a><a href="/contact">Contact</a>
+        </nav>
       </div>
-      <div class="site-footer-bottom"><p>© 2026 HiddenRides. All rights reserved.</p><p>Event details can change. Confirm with organisers before travelling.</p></div>`;
+      <div class="site-footer-bottom">
+        <small>© ${new Date().getFullYear()} HiddenRides</small>
+        <a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a>
+      </div>`;
+    if (document.querySelector('script[src*="event-map.js"]') || /^\/events(?:\.html)?\/?$/.test(location.pathname)) {
+      const note = document.createElement('p');
+      note.textContent = 'Confirm event details with the organiser before travelling.';
+      footer.querySelector('.site-footer-brand').append(note);
+    }
+    const motion = current.querySelector(".hr-sm-toggle-wrap");
+    if (motion) footer.querySelector(".site-footer-brand").append(motion);
     current.replaceWith(footer);
+    if (footer.parentElement !== document.body) document.body.append(footer);
   }
 
   function init() {
