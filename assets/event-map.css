@@ -1,0 +1,26 @@
+.event-map{margin:28px 0 44px;color:#111315;scroll-margin-top:80px}
+.event-map h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;margin:0 0 14px;line-height:1.12}
+.em-panel{background:#f7f8f5;border:1px solid #e2e5e7;border-radius:22px;padding:16px}
+.em-tools,.em-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.em-tools{margin-bottom:14px}
+.em-tabs{margin-right:auto}
+.event-map button{cursor:pointer;line-height:1.35;font-family:inherit;font-weight:700;font-size:13px;background:white;color:#111315;border:1px solid #dce0da;border-radius:24px;padding:10px 16px;min-height:44px}
+.event-map button:hover{border-color:#718900}
+.em-tabs button[aria-pressed=true]{background:#111315;color:#c5ee0a}
+.em-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,30%);gap:16px}
+.em-canvas{height:440px;isolation:isolate;border-radius:15px;background:#e3e8df;min-width:0}
+.em-side{background:white;border-radius:15px;padding:20px;border:1px solid #e2e5e7}
+.em-side h3{font-size:22px;margin:0 0 10px;letter-spacing:-.04em}
+.em-side p,.em-fallback{font-size:14px;line-height:1.55;color:#555f65;margin:0 0 16px}
+.em-list{display:grid;gap:6px}
+.em-list button{display:flex;align-items:center;text-align:left;gap:10px;border-radius:12px;width:100%;padding:9px 10px}
+.em-list small{display:block;color:#586166;font-weight:500;margin-top:2px;font-size:12px}
+.em-list button[aria-pressed=true]{background:#f5fadf;border-color:#a5c700}
+.em-list b,.em-pin{display:grid;place-items:center;border-radius:50%;background:#b7df00;color:#111315;font:bold 13px system-ui;width:28px;height:28px;flex:none}
+.em-pin{border:2px solid #fff;box-shadow:0 1px 6px #0005}
+.em-pin.active{background:#111315;color:#c4ed00;border-color:#b7df00}
+.em-side a,.em-fallback a{display:inline-block;text-decoration:underline;font-size:13px;font-weight:700;margin-top:14px;color:#455900}
+.event-map.expanded{position:fixed;inset:0;background:#fff;margin:0;z-index:99999;padding:16px;overflow:auto;overscroll-behavior:contain}
+.event-map.expanded .em-canvas{height:calc(100dvh - 166px);min-height:300px}
+.event-map [hidden]{display:none}
+@media(max-width:800px){.em-grid{grid-template-columns:1fr}.em-canvas{height:360px}.em-panel{padding:10px}.em-tabs{width:100%}.em-tools button{flex:auto;padding:10px 9px}.em-side{padding:14px}.event-map.expanded{padding:8px}.event-map.expanded .em-canvas{height:62dvh}}
