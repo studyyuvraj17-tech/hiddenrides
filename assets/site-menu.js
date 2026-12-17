@@ -123,11 +123,9 @@
         margin-inline:calc(50% - var(--hr-brand-viewport,100vw) / 2)!important;
       }
       header.hr-brand-header.hr-brand-home {
-        top:16px!important; left:50%!important; right:auto!important;
-        width:min(1328px,94%)!important; max-width:none!important; margin:0!important;
-        translate:-50% 0; height:70px!important; min-height:70px!important;
-        padding:0 14px 0 24px!important; border:1px solid #ffffff30!important;
-        border-radius:22px!important; background:#090f13d9!important;
+        top:0!important; left:0!important; right:0!important;
+        width:100%!important; max-width:none!important; margin:0!important;
+        border-radius:0!important; background:#090f13d9!important;
         -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
         box-shadow:none!important; clip-path:none!important;
       }
@@ -227,13 +225,11 @@
         header.hr-brand-header .hr-brand-logo img { width:21px!important; height:21px!important; flex-basis:21px!important; }
         header.hr-brand-header .hr-brand-actions { gap:7px!important; }
         header.hr-brand-header .hr-menu-trigger,header.hr-brand-header .find-ride-button { height:44px!important; padding:0 11px!important; font-size:12px!important; gap:7px!important; }
-        header.hr-brand-header.hr-brand-home { top:10px!important; width:calc(100% - 20px)!important; height:62px!important; min-height:62px!important; padding:0 8px 0 13px!important; border-radius:18px!important; }
         #hr-site-menu { max-width:420px!important; }
       }
       @media(max-width:375px) {
         header.hr-brand-header { padding:0 9px!important; }
         header.hr-brand-header .hr-menu-trigger { width:44px!important; padding:0!important; }
-        header.hr-brand-header.hr-brand-home { width:calc(100% - 12px)!important; padding:0 6px!important; }
         header.hr-brand-header .hr-cta-arrow { display:none!important; }
       }
       @media(prefers-reduced-motion:no-preference) {
