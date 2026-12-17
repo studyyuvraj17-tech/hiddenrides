@@ -23,6 +23,11 @@ for(const url of ["/discover","/jodhpur","/jaipur","/experience-forest-roads","/
   assert.equal(await footer.count(),1,url+" duplicate footer");
   for(const href of ["/explore-trips","/ride-map","/events","/privacy","/disclaimer"])assert.equal(await footer.locator('a[href="'+href+'"]').count(),1,url+" missing footer "+href);
   assert.ok(await page.locator("header .find-ride-button").isVisible(),url+" missing CTA");
+  const primary=page.locator("header .hr-primary-nav");
+  assert.equal(await primary.isVisible(),width>1000,url+" desktop navigation visibility");
+  for(const href of ["/explore-trips","/ride-map","/events","/how-to-plan-a-road-trip"])assert.equal(await primary.locator('a[href="'+href+'"]').count(),1,url+" missing direct link "+href);
+  assert.equal(await page.locator("header .hr-brand-logo img").getAttribute("src"),"/assets/favicon.svg",url+" changed logo");
+
 
   const trigger=page.locator("header .hr-menu-trigger"),menu=page.locator("#hr-site-menu");
   await trigger.waitFor({state:"visible"});

@@ -354,7 +354,7 @@
 (() => {
   if (window.__hiddenRidesSiteMenu || document.querySelector('script[data-hr-site-menu]')) return;
   const script = document.createElement('script');
-  script.src = '/assets/site-menu.js?v=2';
+  script.src = '/assets/site-menu.js?v=3';
   script.dataset.hrSiteMenu = 'true';
   document.head.append(script);
 })();
