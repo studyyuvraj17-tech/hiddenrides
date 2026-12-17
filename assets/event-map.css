@@ -24,3 +24,22 @@
 .event-map.expanded .em-canvas{height:calc(100dvh - 166px);min-height:300px}
 .event-map [hidden]{display:none}
 @media(max-width:800px){.em-grid{grid-template-columns:1fr}.em-canvas{height:360px}.em-panel{padding:10px}.em-tabs{width:100%}.em-tools button{flex:auto;padding:10px 9px}.em-side{padding:14px}.event-map.expanded{padding:8px}.event-map.expanded .em-canvas{height:62dvh}}
+
+
+.event-map .map-caption{color:#515b60;max-width:76ch;font-size:15px;line-height:1.6;margin:0 0 16px}
+.em-side{max-height:490px;overflow:auto}
+.em-grid{align-items:start}
+.em-canvas{height:490px}
+.em-tools{justify-content:flex-end}
+.em-tabs{gap:5px}
+.em-tabs button{padding:9px 12px}
+.event-map.expanded .em-side{max-height:calc(100dvh - 170px)}
+@media(max-width:800px){.em-canvas{height:380px}.em-side,.event-map.expanded .em-side{max-height:none}.em-tabs button{flex:1 0 43%}.em-canvas{scroll-margin:16px}}
+
+.em-import{padding:14px 0;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;border-top:1px solid #e2e5e7}
+.em-import label{font-size:14px;font-weight:750}
+.em-import input{max-width:100%;width:185px;font:13px system-ui}
+.em-import input::file-selector-button{background:#eef4dc;color:#394900;border:0;padding:10px 12px;border-radius:18px;cursor:pointer;font-weight:bold}
+.em-import small,.em-import p{color:#505a5c;font:13px/1.5 system-ui;margin:0}
+.em-import p{overflow-wrap:anywhere}.em-import p:empty{display:none}
+.event-map.expanded .em-import{display:none}
