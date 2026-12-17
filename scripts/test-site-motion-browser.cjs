@@ -14,7 +14,16 @@ for(const url of ["/discover","/jodhpur","/jaipur","/experience-forest-roads","/
  await page.emulateMedia({reducedMotion:"reduce"});await page.locator("html.hr-sm-off").waitFor({state:"attached"});assert.equal(await page.locator(".hr-sm-progress").isVisible(),false);await page.emulateMedia({reducedMotion:"no-preference"});await page.waitForFunction(()=>!document.documentElement.classList.contains("hr-sm-off"));
  if(url==="/discover"){await page.locator("#q").fill("jodhpur");await page.waitForFunction(()=>document.querySelector("#results").textContent.toLowerCase().includes("jodhpur"));}
  if(url==="/ride-map"){assert.equal(await page.locator(".leaflet-container .hr-sm-card,.leaflet-container .hr-sm-photo,.leaflet-container .hr-sm-button").count(),0,"Map internals must not be animated");}
- if(width===375){
+ {
+  await page.locator("header .hr-brand-logo").waitFor({state:"visible"});
+  assert.equal(await page.locator("header .hr-brand-logo img[src='/assets/favicon.svg']").count(),1,url+" incorrect brand icon");
+  assert.equal(await page.locator("header .hr-brand-logo").innerText(),"HIDDENRIDES",url+" incorrect wordmark");
+  const footer=page.locator("footer[data-hr-brand-footer]");
+  await footer.waitFor({state:"attached"});
+  assert.equal(await footer.count(),1,url+" duplicate footer");
+  for(const href of ["/explore-trips","/ride-map","/events","/privacy","/disclaimer"])assert.equal(await footer.locator('a[href="'+href+'"]').count(),1,url+" missing footer "+href);
+  assert.ok(await page.locator("header .find-ride-button").isVisible(),url+" missing CTA");
+
   const trigger=page.locator("header .hr-menu-trigger"),menu=page.locator("#hr-site-menu");
   await trigger.waitFor({state:"visible"});
   assert.equal(await menu.count(),1,url+" duplicate menu");
@@ -28,6 +37,6 @@ for(const url of ["/discover","/jodhpur","/jaipur","/experience-forest-roads","/
  assert.deepEqual(errors,[],url+" motion errors");console.log(width+"px "+url+" passed");
 }
 await page.goto(base+"/jodhpur",{waitUntil:"domcontentloaded"});await page.locator(".hr-sm-toggle").click();assert.equal(await page.locator("html.hr-sm-off").count(),1);await page.goto(base+"/events",{waitUntil:"domcontentloaded"});await page.locator("html.hr-sm-off").waitFor({state:"attached"});await page.locator(".hr-sm-toggle").click();assert.equal(await page.locator("html.hr-sm-off").count(),0);
-for(const url of ["/","/how-to-plan-a-road-trip"]){await page.goto(base+url,{waitUntil:"load"});assert.equal(await page.locator("html.hr-motion-site").count(),0,"Custom motion should not be duplicated: "+url);}
+for(const url of ["/","/how-to-plan-a-road-trip"]){await page.goto(base+url,{waitUntil:"load"});assert.equal(await page.locator("html.hr-motion-site").count(),0,"Custom motion should not be duplicated: "+url);await page.locator("header .hr-brand-logo").waitFor({state:"visible"});assert.equal(await page.locator("footer[data-hr-brand-footer]").count(),1,url+" shared footer");}
 await ctx.close();}
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
