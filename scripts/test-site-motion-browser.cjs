@@ -9,11 +9,22 @@ const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"n
 await ctx.route("https://unpkg.com/**",async route=>{const u=new URL(route.request().url()),m=u.pathname.match(/^\/(leaflet(?:\.markercluster)?)@[^/]+\/(dist\/.+)$/);if(!m)return route.abort();try{const f=path.join(root,"node_modules",m[1],m[2]);await route.fulfill({status:200,contentType:mime[path.extname(f)]||"application/octet-stream",body:await fs.readFile(f)});}catch{await route.abort();}});
 await ctx.route(/^https?:\/\/(?!127\.0\.0\.1:|unpkg\.com\/)/,route=>route.abort());
 const page=await ctx.newPage();const errors=[];page.on("pageerror",e=>{if(String(e.stack||e.message).includes("site-motion.js"))errors.push(e.message);});
-for(const url of ["/discover","/jodhpur","/jaipur","/experience-forest-roads","/rides/osian","/explore-trips","/leh-ladakh-bike-trip","/events","/ride-map","/about","/privacy"]){
+for(const url of ["/discover","/jodhpur","/jaipur","/experience-forest-roads","/rides/osian","/explore-trips","/leh-ladakh-bike-trip","/events","/london-naked-bike-ride","/ride-map","/about","/privacy"]){
  await page.goto(base+url,{waitUntil:"domcontentloaded"});await page.locator("html.hr-motion-site").waitFor({state:"attached"});assert.equal(await page.locator(".hr-sm-progress").count(),1,url);assert.equal(await page.locator(".hr-sm-toggle").count(),1,url);assert.ok(await page.locator("main h1,#app h1").first().isVisible(),url+" heading");assert.equal(await page.locator("html.hr-sm-off").count(),0,url);
  await page.emulateMedia({reducedMotion:"reduce"});await page.locator("html.hr-sm-off").waitFor({state:"attached"});assert.equal(await page.locator(".hr-sm-progress").isVisible(),false);await page.emulateMedia({reducedMotion:"no-preference"});await page.waitForFunction(()=>!document.documentElement.classList.contains("hr-sm-off"));
  if(url==="/discover"){await page.locator("#q").fill("jodhpur");await page.waitForFunction(()=>document.querySelector("#results").textContent.toLowerCase().includes("jodhpur"));}
  if(url==="/ride-map"){assert.equal(await page.locator(".leaflet-container .hr-sm-card,.leaflet-container .hr-sm-photo,.leaflet-container .hr-sm-button").count(),0,"Map internals must not be animated");}
+ if(width===375){
+  const trigger=page.locator("header .hr-menu-trigger"),menu=page.locator("#hr-site-menu");
+  await trigger.waitFor({state:"visible"});
+  assert.equal(await menu.count(),1,url+" duplicate menu");
+  await trigger.click();await menu.waitFor({state:"visible"});
+  assert.equal(await trigger.getAttribute("aria-expanded"),"true");
+  for(const href of ["/","/discover","/explore-trips","/ride-map","/events"])assert.equal(await menu.locator('a[href="'+href+'"]').count(),1,url+" missing "+href);
+  const box=await menu.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width+1,url+" clipped mobile menu");
+  await page.keyboard.press("Escape");assert.equal(await menu.isVisible(),false);
+  await trigger.click();await menu.waitFor({state:"visible"});await trigger.click();assert.equal(await menu.isVisible(),false);
+ }
  assert.deepEqual(errors,[],url+" motion errors");console.log(width+"px "+url+" passed");
 }
 await page.goto(base+"/jodhpur",{waitUntil:"domcontentloaded"});await page.locator(".hr-sm-toggle").click();assert.equal(await page.locator("html.hr-sm-off").count(),1);await page.goto(base+"/events",{waitUntil:"domcontentloaded"});await page.locator("html.hr-sm-off").waitFor({state:"attached"});await page.locator(".hr-sm-toggle").click();assert.equal(await page.locator("html.hr-sm-off").count(),0);

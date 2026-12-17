@@ -122,3 +122,11 @@ const init=()=>{
 };
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
+/* Shared navigation is independent of page-specific footer, motion and layout code. */
+(() => {
+  if (window.__hiddenRidesSiteMenu || document.querySelector('script[data-hr-site-menu]')) return;
+  const script = document.createElement('script');
+  script.src = '/assets/site-menu.js?v=1';
+  script.dataset.hrSiteMenu = 'true';
+  document.head.append(script);
+})();

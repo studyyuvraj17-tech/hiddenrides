@@ -62,3 +62,12 @@
 
 /* Shared motion is optional and does not block footer or destination tools. */
 (()=>{if(document.querySelector('script[src*="/assets/site-motion.js"]'))return;const s=document.createElement("script");s.src="/assets/site-motion.js?v=1";s.defer=true;document.head.append(s)})();
+
+/* Shared navigation is independent of page-specific footer, motion and layout code. */
+(() => {
+  if (window.__hiddenRidesSiteMenu || document.querySelector('script[data-hr-site-menu]')) return;
+  const script = document.createElement('script');
+  script.src = '/assets/site-menu.js?v=1';
+  script.dataset.hrSiteMenu = 'true';
+  document.head.append(script);
+})();
