@@ -131,8 +131,9 @@
         box-sizing:border-box!important; height:78px!important; min-height:78px!important;
         display:flex!important; align-items:center!important; justify-content:space-between!important; flex-wrap:nowrap!important;
         gap:24px!important; padding:0 max(4vw,calc((100vw - 1280px)/2))!important;
-        border:0!important; border-bottom:1px solid #ffffff15!important;
-        color:var(--hr-brand-white)!important; background:#080a0c!important;
+        border:0!important; border-bottom:1px solid #ffffff25!important;
+        color:var(--hr-brand-white)!important; background:rgba(8,10,12,.86)!important;
+        -webkit-backdrop-filter: blur(12px) saturate(125%); backdrop-filter: blur(12px) saturate(125%);
         box-shadow:none!important; clip-path:none!important;
         font-family:var(--hr-brand-font)!important;
       }
@@ -143,9 +144,14 @@
       header.hr-brand-header.hr-brand-home {
         top:0!important; left:0!important; right:0!important;
         width:100%!important; max-width:none!important; margin:0!important;
-        border-radius:0!important; background:#090f13d9!important;
-        -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+        border-radius:0!important; background:rgba(8,13,17,.64)!important;
+        -webkit-backdrop-filter: blur(10px) saturate(125%); backdrop-filter: blur(10px) saturate(125%);
         box-shadow:none!important; clip-path:none!important;
+      }
+      @media(prefers-reduced-transparency:reduce) {
+        header.hr-brand-header, header.hr-brand-header.hr-brand-home {
+          background:#080a0c!important; -webkit-backdrop-filter:none; backdrop-filter:none;
+        }
       }
       header.hr-brand-header .hr-menu-original-nav,header.hr-brand-header .hr-menu-back { display:none!important; }
       header.hr-brand-header .hr-brand-logo {
