@@ -93,8 +93,25 @@ async function loadCatalogue() {
   form.onsubmit = event => {
     event.preventDefault()
     recommend()
-    heading.focus()
+    heading.focus({preventScroll:true})
+    heading.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})
   }
   recommend()
 }
 loadCatalogue().catch(() => { heading.textContent = 'Could not load rides. Refresh or explore all destinations below.' })
+
+const toggle = document.querySelector('#motion')
+const motionKey = 'hiddenrides-planner-reduce-motion'
+function setMotion(off) {
+  document.body.classList.toggle('still',off)
+  toggle.textContent = off ? 'Enable motion' : 'Reduce motion'
+  toggle.setAttribute('aria-pressed',off)
+}
+let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+try { reduced ||= localStorage.getItem(motionKey)==='1' } catch {}
+setMotion(reduced)
+toggle.onclick = () => {
+  reduced = !reduced
+  setMotion(reduced)
+  try { localStorage.setItem(motionKey,reduced?'1':'0') } catch {}
+}

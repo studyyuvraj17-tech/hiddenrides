@@ -7,63 +7,49 @@
 <meta name="description" content="Find a Sunday motorcycle ride from your city by return time, fuel budget and scenery. Share your plans on WhatsApp.">
 <link rel="canonical" href="https://hiddenrides.com/sunday-ride">
 <link rel="icon" href="/favicon.svg">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101615;color:#fffaf0;font:16px/1.5 system-ui}
-header{background:linear-gradient(90deg,#071110eb,transparent),linear-gradient(transparent 40%,#101615),url(/assets/hero.webp) center 55%/cover}
-.wrap,main{width:min(1110px,92%);margin:auto}
-nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-nav{padding:24px 0 60px}
-a{color:inherit;text-underline-offset:4px}
-nav a:first-child{font-weight:950;letter-spacing:1px;text-decoration:none}
-b,small,em,article a{color:#ffc375}
-small{font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(42px,7vw,86px);letter-spacing:-.06em;line-height:1;margin:15px 0 0;padding-bottom:42px}
-em{font-family:Georgia,serif}
-form,article{background:#1b2523;border:1px solid #39443f;border-radius:20px;padding:24px}
-form,#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-label{font-size:14px;color:#dae0d9;font-weight:600;min-width:0}
-input,select,button{font:inherit;font-size:16px;border-radius:10px;padding:12px;border:1px solid #52605a;color:white;background:#111916;width:100%;min-width:0;margin-top:6px;color-scheme:dark}
-button{background:#ffc375;color:#151c18;font-weight:800;cursor:pointer;border:0}
-button:hover{filter:brightness(1.1)}
-form button{align-self:end}
-p,summary,footer{color:#bdcac4}
-details{margin:18px 0 34px}
-summary{cursor:pointer}
-article{display:flex;flex-direction:column}
-h3{font-size:24px;line-height:1.15;margin:14px 0 0}
-article p{flex:1}
-article a{display:block;margin-top:16px;font-weight:700}
-article button{background:#30403a;color:white;font-size:14px;margin-top:18px}
-footer{padding:40px 0}
-@media(max-width:850px){#cards{grid-template-columns:1fr}form{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px;gap:12px}nav{padding-bottom:35px}}
-@media(max-width:420px){form{grid-template-columns:1fr}input,select{appearance:none}}
-</style>
-<script defer src="/assets/sunday.js"></script>
+<link rel="stylesheet" href="/assets/sunday.css">
+<script defer src="/assets/site-menu.js?v=5"></script>
+<script defer src="/assets/sunday.js?v=2"></script>
 </head>
 <body>
-<header><div class="wrap">
-<nav><a href="/">HIDDEN<b>RIDES</b></a><a href="/discover">All rides ↗</a></nav>
-<small>Sunday ride &nbsp; / &nbsp; <span id="date"></span></small>
-<h1>Make every Sunday<br><em>a story.</em></h1>
-</div></header>
+<header><a class="logo" href="/">HiddenRides</a></header>
 <main>
+<section class="hero">
+<img src="/assets/sunday-rider.jpg" alt="" fetchpriority="high">
+<div class="wrap">
+<div class="tag">Sunday ride &nbsp; / &nbsp; <span id="date"></span></div>
+<h1>Make every Sunday<br><em>a story.</em></h1>
+<p>Choose your city and when you need to be back. <br>We’ll find up to three rides that fit.</p>
+<button id="motion" type="button">Reduce motion</button>
+</div>
+</section>
+<div class="wrap content">
 <form id="planner">
+<div class="fields">
 <label>Starting city<select name="city" required></select></label>
 <label>Leave at (IST)<input name="start" type="time" value="06:00" required></label>
 <label>Back by (IST)<input name="end" type="time" value="13:00" required></label>
-<label>Fuel budget (₹)<input name="budget" type="number" min="1" required value="600"></label>
-<label>Bike mileage (km/L)<input name="mileage" type="number" min="1" step="any" required value="35"></label>
-<label>Petrol (₹/L)<input name="price" type="number" min="1" step="any" required value="105"></label>
 <label>Ride mood<select name="mood"><option value="">Anything goes</option>
 <option value="hill viewpoint">Hills & views</option><option value="water waterfall coast coastal">Waterside</option>
 <option value="forest nature bird countryside village rural">Into nature</option><option value="fort history heritage">Heritage</option>
 </select></label>
+
+<button disabled>Find my ride →</button>
+</div>
+<details><summary>Fuel budget &amp; meeting point</summary>
+<div class="fields extras">
+<label>Fuel budget (₹)<input name="budget" type="number" min="1" required value="600"></label>
+<label>Bike mileage (km/L)<input name="mileage" type="number" min="1" step="any" required value="35"></label>
+<label>Petrol (₹/L)<input name="price" type="number" min="1" step="any" required value="105"></label>
 <label>Meet at (optional)<input name="meet" placeholder="Add to invite" maxlength="80"></label>
-<button disabled>Find my Sunday ride →</button>
+</div></details>
 </form>
+<section aria-live="polite">
+<div class="sectionhead"><h2 id="status" tabindex="-1">Loading rides…</h2>
+<svg viewBox="0 0 180 48" aria-hidden="true"><path d="M5 39 C38 39 24 9 60 9 S86 39 113 39 S136 9 174 9"/><circle cx="5" cy="39" r="4"/><circle cx="174" cy="9" r="5"/></svg></div>
+<div id="cards"></div></section>
 <details><summary>How we estimate your trip</summary>
 <p>We double the listed distance from your city, assume 35 km/h and allow an hour for stops. We reserve at least 3 hours for half-day rides and 8 for full-day or weekend rides. Fuel estimates exclude food, tolls and detours. Rides without distances are omitted. Check actual travel times, opening hours, road conditions and weather before leaving.</p></details>
-<section aria-live="polite"><h2 id="status" tabindex="-1">Loading rides…</h2><div id="cards"></div></section>
-<footer>Completed rides are saved on this device. &nbsp; <a href="/discover">Explore all destinations →</a></footer>
-</main></body></html>
+
+<p>Completed rides are saved on this device. <a href="/discover">Explore all destinations →</a></p>
+</div></main><footer></footer></body></html>
