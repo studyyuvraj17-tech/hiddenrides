@@ -92,11 +92,17 @@
     if(!window.L||map||!data)return;$('interactiveMap').innerHTML='';
     map=L.map('interactiveMap',{scrollWheelZoom:false,zoomControl:true}).setView([56.2,10.25],7);
     const roads=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
-    const light=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'});
-    light.addTo(map); L.control.layers({'Light map':light,'Road map':roads}).addTo(map); L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+    // CARTO's public tiles now return an API-key-required image (HTTP 200).
+    // Use the working OpenStreetMap road layer directly, with no broken map option.
+    const readyStatus='Saved road geometry loaded · dates and ferry crossings are not live access information.';
+    let tileFailed=false;
+    $('roadRouteStatus').textContent=readyStatus;
+    roads.on('loading',()=>{tileFailed=false;});
+    roads.on('tileerror',()=>{tileFailed=true;$('roadRouteStatus').textContent='Some base map tiles could not load. Saved route lines and stops are still displayed.';});
+    roads.on('load',()=>{if(!tileFailed)$('roadRouteStatus').textContent=readyStatus;});
+    roads.addTo(map);
+    L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
     roadGroup=L.layerGroup().addTo(map);markerGroup=L.layerGroup().addTo(map);drawMap(true);
-    $('roadRouteStatus').textContent='Saved road geometry loaded · dates and ferry crossings are not live access information.';
-    light.on('tileerror',()=>{$('roadRouteStatus').textContent='Base map tiles may be unavailable. Saved route lines and stops are still displayed; switch to Road map if needed.';});
     if('ResizeObserver' in window)new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('interactiveMap'));
   }
   function loadLeaflet(){
